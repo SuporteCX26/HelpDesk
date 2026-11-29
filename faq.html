@@ -543,6 +543,23 @@
             </div>
           </article>
 
+          <!-- Estado Vazio: Nenhum Artigo Encontrado -->
+          <div id="noResultsState" class="hidden text-center py-12 px-6 bg-warm-card border border-warm-border rounded-3xl shadow-xs">
+            <div class="w-14 h-14 rounded-2xl bg-warm-surface text-warm-muted flex items-center justify-center mx-auto mb-3">
+              <span class="material-symbols-outlined text-[32px]">search_off</span>
+            </div>
+            <h3 class="text-base font-bold text-warm-dark mb-1">Nenhum artigo encontrado</h3>
+            <p class="text-xs text-warm-muted max-w-sm mx-auto mb-4">Tente buscar por termos mais genéricos (ex: produtos, KDS, comissões) ou abra um chamado com nossos analistas.</p>
+            <div class="flex items-center justify-center gap-3">
+              <button type="button" id="clearSearchBtn" class="px-4 py-2 rounded-full border border-warm-border text-xs font-bold text-warm-muted hover:text-warm-dark hover:bg-warm-surface transition-colors">
+                Limpar busca
+              </button>
+              <a href="novo-ticket.html" class="px-4 py-2 rounded-full bg-dark-pill text-white text-xs font-bold hover:bg-black transition-colors">
+                Abrir chamado ↗
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </main>
@@ -615,8 +632,8 @@
           <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
           <div class="flex items-center gap-4">
             <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
-            <a href="#" class="hover:text-primary transition-colors">Termos de Uso</a>
-            <a href="#" class="hover:text-primary transition-colors">Privacidade</a>
+            <a href="termos.html" class="hover:text-primary transition-colors">Termos de Uso</a>
+            <a href="privacidade.html" class="hover:text-primary transition-colors">Privacidade</a>
           </div>
         </div>
       </div>
@@ -624,34 +641,82 @@
   </div>
 
   <script>
-    // Busca em Tempo Real
+    // Busca e Filtros em Tempo Real
     const searchInput = document.getElementById('faq-search');
     const articles = document.querySelectorAll('.faq-article-item');
     const categories = document.querySelectorAll('.faq-category-card');
+    const noResultsState = document.getElementById('noResultsState');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function applyFilter(query) {
+      const q = (query || '').toLowerCase().trim();
+      let totalVisible = 0;
+
+      articles.forEach(article => {
+        const text = article.textContent.toLowerCase();
+        if (q === '' || text.includes(q)) {
+          article.style.display = '';
+          totalVisible++;
+        } else {
+          article.style.display = 'none';
+        }
+      });
+
+      categories.forEach(category => {
+        const visibleArticles = category.querySelectorAll('.faq-article-item:not([style*="display: none"])');
+        if (visibleArticles.length === 0 && q !== '') {
+          category.style.display = 'none';
+        } else {
+          category.style.display = '';
+        }
+      });
+
+      if (noResultsState) {
+        if (totalVisible === 0 && q !== '') {
+          noResultsState.classList.remove('hidden');
+        } else {
+          noResultsState.classList.add('hidden');
+        }
+      }
+    }
 
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase().trim();
-
-        articles.forEach(article => {
-          const text = article.textContent.toLowerCase();
-          if (query === '' || text.includes(query)) {
-            article.style.display = '';
-          } else {
-            article.style.display = 'none';
-          }
-        });
-
-        categories.forEach(category => {
-          const visibleArticles = category.querySelectorAll('.faq-article-item:not([style*="display: none"])');
-          if (visibleArticles.length === 0 && query !== '') {
-            category.style.display = 'none';
-          } else {
-            category.style.display = '';
-          }
-        });
+        applyFilter(e.target.value);
       });
     }
+
+    if (clearSearchBtn && searchInput) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilter('');
+        searchInput.focus();
+      });
+    }
+
+    // Leitura dos parâmetros da URL (?q= e #hash)
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryParam = urlParams.get('q') || urlParams.get('search');
+
+      if (queryParam && searchInput) {
+        searchInput.value = queryParam;
+        applyFilter(queryParam);
+      }
+
+      if (window.location.hash) {
+        try {
+          const target = document.querySelector(window.location.hash);
+          if (target) {
+            setTimeout(() => {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+          }
+        } catch (e) {
+          console.warn('Hash inválido na URL:', window.location.hash);
+        }
+      }
+    });
   </script>
 </body>
 </html>
