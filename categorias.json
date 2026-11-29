@@ -1,0 +1,57 @@
+{
+  "configuracoes": {
+    "id": "configuracoes",
+    "modulo": "Módulo 01",
+    "nome": "Configurando seu Estabelecimento",
+    "tituloCurto": "Configurações da Loja",
+    "descricao": "Bem-vindo ao controle do seu negócio! O menu Configurações é o \"chassi\" da sua plataforma. É aqui que definimos a identidade, as regras, cadastro de colaboradores e permissões de acesso da sua equipe.",
+    "icone": "storefront",
+    "corTheme": "primary",
+    "corIconeBg": "bg-primary/10 text-primary",
+    "badgeBg": "bg-primary-fixed text-on-primary-fixed"
+  },
+  "produtos": {
+    "id": "produtos",
+    "modulo": "Módulo 02",
+    "nome": "Produtos, Estoque & Cardápio Digital",
+    "tituloCurto": "Produtos & Cardápio",
+    "descricao": "Cadastre itens, combos, controle o estoque em tempo real e organize as abas do cardápio digital por arrastar-e-soltar.",
+    "icone": "restaurant_menu",
+    "corTheme": "tertiary",
+    "corIconeBg": "bg-tertiary/10 text-tertiary",
+    "badgeBg": "bg-tertiary-fixed text-on-tertiary-fixed"
+  },
+  "financeiro": {
+    "id": "financeiro",
+    "modulo": "Módulo 03",
+    "nome": "Financeiro, Pré-Autorizadas e Recebimento",
+    "tituloCurto": "Financeiro & Recebimento",
+    "descricao": "Gerencie abertura e sangrias de caixa, monitore pré-autorizações de comandas e acompanhe as previsões de depósitos bancários.",
+    "icone": "payments",
+    "corTheme": "secondary",
+    "corIconeBg": "bg-secondary/10 text-secondary",
+    "badgeBg": "bg-secondary-fixed text-on-secondary-fixed"
+  },
+  "relatorios": {
+    "id": "relatorios",
+    "modulo": "Módulo 04",
+    "nome": "Relatórios de Vendas e Fechamento",
+    "tituloCurto": "Relatórios de Vendas",
+    "descricao": "Consulte o histórico de transações, analise fechamento de caixas, produtividade por colaborador e conciliação de maquininhas.",
+    "icone": "analytics",
+    "corTheme": "primary",
+    "corIconeBg": "bg-primary/10 text-primary",
+    "badgeBg": "bg-primary-fixed text-on-primary-fixed"
+  },
+  "kds": {
+    "id": "kds",
+    "modulo": "Módulo 05",
+    "nome": "Operação e Cozinha",
+    "tituloCurto": "Operação e Cozinha",
+    "descricao": "Gerencie a fila de preparo de pratos no KDS (Cozinha e Bar), cadastre locais e mesas com QR Code e monitore comandas abertas.",
+    "icone": "soup_kitchen",
+    "corTheme": "tertiary",
+    "corIconeBg": "bg-tertiary/10 text-tertiary",
+    "badgeBg": "bg-tertiary-fixed text-on-tertiary-fixed"
+  }
+}

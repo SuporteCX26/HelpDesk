@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title id="page-title">Artigo | iTicket • Casa cheia. Operação leve.</title>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  
+  <style>
+    @layer base { html, body { margin: 0; padding: 0; } }
+    ::-webkit-scrollbar { display: none; }
+    html { scroll-behavior: smooth; }
+    body {
+      letter-spacing: 0.015em;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#d61d57",
+            "primary-hover": "#b80047",
+            "primary-dark": "#9b003b",
+            "primary-light": "#fff0f3",
+            "primary-fixed": "#ffe4e8",
+            "primary-border": "#f8c5cf",
+            "warm-bg": "#fcf9f5",
+            "warm-surface": "#faf7f2",
+            "warm-card": "#ffffff",
+            "warm-border": "#eae6df",
+            "warm-border-strong": "#ddd7ce",
+            "warm-muted": "#756f68",
+            "warm-dark": "#1e1b18",
+            "dark-pill": "#191516",
+            surface: "#fcf9f5",
+            "surface-container": "#f4efe9",
+            "surface-container-low": "#faf7f2",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#eae6df",
+            "on-surface": "#1e1b18",
+            "on-surface-variant": "#6e6862",
+            secondary: "#d61d57",
+            tertiary: "#16803c"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+            serif: ["'Newsreader'", "Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-warm-bg font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-[#ffe4e8] selection:text-[#b80047]">
+
+  <!-- Header Fixo Alinhado à Nova Marca -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#fcf9f5]/92 backdrop-blur-xl border-b border-warm-border shadow-[0_1px_8px_rgba(30,27,24,0.03)]">
+    <div class="h-16 px-4 md:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-6 md:gap-8">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <!-- Símbolo Oficial iTicket -->
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#d61d57] to-[#b80047] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-[19px] tracking-tight text-warm-dark">iTicket</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-primary-fixed text-[#b80047] tracking-wider uppercase">Ajuda</span>
+            </div>
+            <span class="hidden sm:inline-block text-[10px] text-warm-muted font-medium">Feita para quem vive de servir bem</span>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-6">
+          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="index.html">Início</a>
+          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="faq.html">Módulos</a>
+          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="meus-chamados.html">Meus Chamados</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-surface border border-warm-border text-xs font-semibold text-tertiary">
+          <span class="w-2 h-2 rounded-full bg-tertiary inline-block animate-pulse"></span>
+          <span>Sistemas 100% Operacionais</span>
+        </div>
+        
+        <!-- Botão Ação Direta Estilo Pílula Escura -->
+        <a href="novo-ticket.html" class="inline-flex items-center gap-1.5 bg-dark-pill hover:bg-black text-white text-xs font-semibold px-4 py-2 rounded-full transition-all shadow-xs hover:shadow group">
+          <span>Abrir Chamado</span>
+          <span class="text-[#d61d57] font-bold text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar Lateral -->
+  <aside class="fixed left-0 top-16 bottom-0 w-72 bg-[#faf7f2] border-r border-warm-border z-40 flex flex-col justify-between overflow-y-auto">
+    <div class="p-5">
+      <div class="text-[11px] font-extrabold text-warm-muted uppercase tracking-wider mb-3 px-2 flex items-center gap-1.5">
+        <span class="text-primary text-xs">✳</span> Manuais Operacionais
+      </div>
+      <nav class="space-y-1">
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=configuracoes">
+          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">store</span>
+          <span class="flex-1">Configurações da Loja</span>
+          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+        </a>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=produtos">
+          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">restaurant_menu</span>
+          <span class="flex-1">Produtos &amp; Cardápio</span>
+          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+        </a>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=financeiro">
+          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">payments</span>
+          <span class="flex-1">Financeiro &amp; Repasses</span>
+          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+        </a>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=relatorios">
+          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">analytics</span>
+          <span class="flex-1">Relatórios de Vendas</span>
+          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+        </a>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=kds">
+          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">soup_kitchen</span>
+          <span class="flex-1">Operação e Cozinha</span>
+          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bloco de Atendimento Humanizado -->
+    <div class="p-5 border-t border-warm-border">
+      <div class="bg-warm-card p-4 rounded-2xl border border-warm-border shadow-xs">
+        <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1 flex items-center gap-1.5">
+          <span>✳</span> Atendimento Direto
+        </div>
+        <div class="text-sm font-bold text-warm-dark mb-1">Precisa de apoio na sua operação?</div>
+        <p class="text-xs text-warm-muted mb-3 leading-relaxed">Nossos analistas estão prontos para apoiar o seu negócio.</p>
+        <a href="novo-ticket.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover transition-colors">
+          <span>Falar com suporte</span>
+          <span class="text-sm">↗</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Conteúdo do Artigo -->
+  <div class="pl-72 flex flex-col flex-1 min-h-screen">
+    <main class="flex-1 pt-16 px-6 lg:px-12 bg-warm-bg">
+      <div class="max-w-4xl mx-auto py-8 space-y-6">
+        
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center gap-2 text-xs font-semibold text-warm-muted">
+          <a href="index.html" class="hover:text-primary transition-colors">Início</a>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <a id="article-category-breadcrumb" href="#" class="text-primary font-bold hover:underline">Carregando...</a>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span class="text-warm-dark font-medium">Guia Operacional</span>
+        </nav>
+
+        <!-- Container Principal do Artigo -->
+        <article class="bg-warm-card rounded-3xl p-6 md:p-10 shadow-[0_2px_16px_rgba(30,27,24,0.04)] space-y-8 border border-warm-border">
+          
+          <!-- Cabeçalho Editorial -->
+          <header class="border-b border-warm-border pb-6 space-y-3">
+            <div class="flex items-center gap-3 font-semibold text-xs text-warm-muted flex-wrap">
+              <span id="article-badge" class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-[#b80047] font-extrabold uppercase tracking-wider text-[11px]"></span>
+              <span id="article-time" class="flex items-center gap-1 text-warm-muted">
+                <span class="material-symbols-outlined text-[15px]">schedule</span>
+                <span></span>
+              </span>
+              <span id="article-date" class="hidden sm:inline text-warm-muted"></span>
+            </div>
+            <h1 id="article-title" class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-warm-dark tracking-tight leading-tight">
+              Carregando...
+            </h1>
+            <p id="article-desc" class="text-base text-warm-dark/90 leading-relaxed font-normal tracking-[0.015em]"></p>
+          </header>
+
+          <!-- Vídeo Principal (opcional) -->
+          <div id="video-container" class="aspect-video w-full bg-warm-dark rounded-2xl overflow-hidden shadow-sm hidden">
+            <iframe id="article-video" class="w-full h-full" src="" title="Video Tutorial" frameborder="0" allowfullscreen></iframe>
+          </div>
+
+          <!-- Pré-requisitos -->
+          <div id="prereq-container" class="bg-warm-surface rounded-2xl p-5 space-y-2 hidden border border-warm-border">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <span>✳</span>
+              <span>Pré-requisitos recomendados</span>
+            </h3>
+            <ul id="prereq-list" class="space-y-1.5 text-xs md:text-sm text-warm-dark/80 list-disc pl-5"></ul>
+          </div>
+
+          <!-- Demonstração Visual / GIF do Processo -->
+          <div id="gif-container" class="space-y-2 hidden">
+            <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-warm-dark">
+              <span class="material-symbols-outlined text-primary text-[18px]">play_circle</span>
+              <span id="gif-title">Visualização da Tela</span>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-warm-border max-w-3xl bg-[#ffffff] shadow-xs cursor-pointer group hover:border-primary/40 transition-all" onclick="openImageLightbox(document.getElementById('article-gif').src, 'Visão Geral da Tela')">
+              <img id="article-gif" src="" alt="Demonstração do passo a passo" class="w-full h-auto object-contain block group-hover:scale-[1.005] transition-transform duration-200" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Passos Numerados (Timeline Editorial com Círculos Carmim) -->
+          <div class="space-y-4 pt-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-warm-muted flex items-center gap-1.5">
+                <span class="text-primary text-sm">✳</span>
+                <span>Passo a Passo da Operação</span>
+              </h3>
+              <span class="text-[11px] text-warm-muted font-medium">Casa cheia. Operação leve.</span>
+            </div>
+            <div id="steps-container" class="relative pl-1"></div>
+          </div>
+
+          <!-- Dica de Ouro -->
+          <div id="dica-container" class="bg-primary-light border border-primary-border rounded-2xl p-5 flex items-start gap-3 hidden">
+            <div class="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
+              <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-primary flex items-center gap-1">
+                <span>✳</span> Dica de Ouro da Equipe iTicket
+              </div>
+              <p id="dica-text" class="text-xs md:text-sm text-warm-dark leading-relaxed tracking-wide"></p>
+            </div>
+          </div>
+
+          <!-- Bloco de Avaliação (Feedback) -->
+          <section class="border-t border-warm-border pt-6 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-warm-surface p-6 rounded-2xl">
+            <div>
+              <h4 class="text-sm font-bold text-warm-dark flex items-center gap-1.5">
+                <span class="text-primary text-xs">✳</span> Este tutorial foi útil para sua equipe?
+              </h4>
+              <p class="text-xs text-warm-muted mt-0.5">Sua avaliação ajuda a aperfeiçoar nossos manuais de hospitalidade.</p>
+            </div>
+            <div id="feedback-actions" class="flex items-center gap-2">
+              <button onclick="handleFeedback(true)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-warm-card border border-warm-border hover:border-primary text-warm-dark font-semibold text-xs transition-colors shadow-xs">
+                <span class="material-symbols-outlined text-[16px] text-tertiary">thumb_up</span> Sim, ajudou
+              </button>
+              <button onclick="handleFeedback(false)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-warm-card border border-warm-border hover:border-primary text-warm-dark font-semibold text-xs transition-colors shadow-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary">thumb_down</span> Não
+              </button>
+            </div>
+            <div id="feedback-thanks" class="hidden text-tertiary font-bold text-xs flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px]">task_alt</span> Obrigado pela avaliação! Continuamos à disposição.
+            </div>
+          </section>
+
+        </article>
+
+        <!-- Artigos Relacionados -->
+        <section class="space-y-4 pt-4">
+          <h3 class="text-lg font-extrabold text-warm-dark flex items-center gap-1.5">
+            <span class="text-primary text-sm">✳</span> Artigos &amp; Manuais <span class="font-serif italic font-normal text-primary">Relacionados</span>
+          </h3>
+          <div id="relacionados-grid" class="grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Rodapé Completo com Créditos Institucionais de Belo Horizonte, MG -->
+    <footer class="w-full bg-[#faf7f2] border-t border-warm-border pt-12 pb-8 px-6 lg:px-12 text-warm-muted">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          
+          <!-- Coluna 1: Marca & Assinatura -->
+          <div class="md:col-span-1 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xs">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+              </div>
+              <span class="font-extrabold text-lg tracking-tight text-warm-dark">iTicket</span>
+            </div>
+            <p class="text-xs text-warm-muted leading-relaxed">
+              Tecnologia e operação inteligente para quem vive de hospitalidade, bares, restaurantes e eventos.
+            </p>
+          </div>
+
+          <!-- Coluna 2: Módulos -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+              <span>✳</span> Módulos
+            </div>
+            <ul class="space-y-1.5 text-xs">
+              <li><a href="categoria.html?id=configuracoes" class="hover:text-primary transition-colors">Configurações da Loja ↗</a></li>
+              <li><a href="categoria.html?id=produtos" class="hover:text-primary transition-colors">Produtos &amp; Cardápio ↗</a></li>
+              <li><a href="categoria.html?id=financeiro" class="hover:text-primary transition-colors">Financeiro &amp; Repasses ↗</a></li>
+              <li><a href="categoria.html?id=relatorios" class="hover:text-primary transition-colors">Relatórios de Vendas ↗</a></li>
+              <li><a href="categoria.html?id=kds" class="hover:text-primary transition-colors">Operação e Cozinha ↗</a></li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Suporte & Atendimento -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+              <span>✳</span> Suporte Técnico
+            </div>
+            <ul class="space-y-1.5 text-xs">
+              <li><a href="novo-ticket.html" class="hover:text-primary transition-colors font-semibold text-warm-dark">Abrir Chamado Técnico ↗</a></li>
+              <li><a href="meus-chamados.html" class="hover:text-primary transition-colors">Consultar Chamados ↗</a></li>
+              <li class="pt-1 text-warm-muted">Plantão de atendimento:</li>
+              <li class="font-medium text-warm-dark">suporte@iticket.live</li>
+              <li class="font-medium text-warm-dark">+55 (31) 97514-9565</li>
+            </ul>
+          </div>
+
+          <!-- Coluna 4: Institucional & Belo Horizonte -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+              <span>✳</span> Institucional
+            </div>
+            <div class="text-xs space-y-1 text-warm-muted">
+              <p class="font-bold text-warm-dark">iTicket Tecnologia LTDA</p>
+              <p>Rua Professora Bartira Mourão, 386</p>
+              <p>Bairro Buritis • CEP 30492-025</p>
+              <p class="font-semibold text-warm-dark">Belo Horizonte, MG</p>
+              <p class="pt-2 text-[11px] text-warm-muted/80">Feito com cuidado e hospitalidade em Minas Gerais.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-6 border-t border-warm-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warm-muted">
+          <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
+          <div class="flex items-center gap-4">
+            <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
+            <a href="#" class="hover:text-primary transition-colors">Termos de Uso</a>
+            <a href="#" class="hover:text-primary transition-colors">Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script JS com Tratamento de Erros de Leitura -->
+  <script>
+    function parseMarkdown(text) {
+      if (!text || typeof text !== 'string') return '';
+      // Substitui links no formato [texto](url)
+      let formatted = text.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-primary hover:underline font-bold inline-flex items-center gap-0.5">$1 <span class="text-xs">↗</span></a>');
+      // Substitui negrito **texto**
+      formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-warm-dark">$1</strong>');
+      // Substitui itálico *texto*
+      formatted = formatted.replace(/\*(.*?)\*/g, '<em class="italic text-warm-muted">$1</em>');
+      // Converte quebras de linha duplas em parágrafos e simples em <br/> se houver
+      formatted = formatted.replace(/\n\n/g, '</p><p class="mt-2.5">').replace(/\n/g, '<br/>');
+      return formatted;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const articleId = urlParams.get('id') || 'configuracoes-identidade';
+
+      try {
+        const response = await fetch('artigos.json');
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+
+        const artigos = await response.json();
+        const artigo = artigos[articleId];
+
+        if (!artigo) {
+          document.getElementById('article-title').innerText = 'Artigo não encontrado';
+          document.getElementById('article-category-breadcrumb').innerText = 'Erro';
+          document.getElementById('article-desc').innerText = 'O identificador solicitado não existe na base de dados.';
+          return;
+        }
+
+        // Renderiza Dados Básicos
+        document.title = `${artigo.titulo || 'Artigo'} | iTicket • Casa cheia. Operação leve.`;
+        const catBreadcrumb = document.getElementById('article-category-breadcrumb');
+        catBreadcrumb.innerText = artigo.categoria || '';
+        catBreadcrumb.href = `categoria.html?id=${artigo.categoriaId || 'configuracoes'}`;
+
+        document.getElementById('article-badge').innerText = `✳ ${artigo.categoria || ''}`;
+        document.getElementById('article-time').querySelector('span:last-child').innerText = artigo.tempoLeitura || '';
+        document.getElementById('article-date').innerText = artigo.atualizadoEm ? `• Atualizado em ${artigo.atualizadoEm}` : '';
+        document.getElementById('article-title').innerText = artigo.titulo || '';
+        document.getElementById('article-desc').innerHTML = parseMarkdown(artigo.descricao);
+
+        // Vídeo Principal Embed
+        if (artigo.videoUrl && artigo.videoUrl.trim() !== '') {
+          document.getElementById('video-container').classList.remove('hidden');
+          document.getElementById('article-video').src = artigo.videoUrl;
+        }
+
+        // Pré-requisitos
+        if (artigo.prerequisitos && artigo.prerequisitos.length > 0) {
+          const prereqContainer = document.getElementById('prereq-container');
+          const prereqList = document.getElementById('prereq-list');
+          prereqContainer.classList.remove('hidden');
+          prereqList.innerHTML = '';
+          artigo.prerequisitos.forEach(req => {
+            const li = document.createElement('li');
+            li.innerHTML = parseMarkdown(req);
+            prereqList.appendChild(li);
+          });
+        }
+
+        // Demonstração GIF / Imagem antes do Passo a Passo
+        const gifContainer = document.getElementById('gif-container');
+        const articleGif = document.getElementById('article-gif');
+        const gifTitle = document.getElementById('gif-title');
+        const mediaUrl = artigo.gifUrl || artigo.imagemUrl;
+        if (mediaUrl && mediaUrl.trim() !== '') {
+          gifContainer.classList.remove('hidden');
+          articleGif.src = mediaUrl;
+          articleGif.alt = artigo.titulo || 'Visualização da tela';
+          if (gifTitle) {
+            gifTitle.innerText = mediaUrl.endsWith('.gif') ? 'Demonstração em Vídeo / GIF' : 'Visualização da Tela';
+          }
+        } else {
+          gifContainer.classList.add('hidden');
+        }
+
+        // Renderiza Passo a Passo Fluido e Clean (Timeline Editorial)
+        const stepsContainer = document.getElementById('steps-container');
+        stepsContainer.innerHTML = '';
+        if (artigo.passos && artigo.passos.length > 0) {
+          artigo.passos.forEach((passo, index) => {
+            const div = document.createElement('div');
+            div.className = 'relative pl-10 pb-8 last:pb-2 group';
+
+            // Suporte flexível a imagem única ou múltiplas imagens (grid lado a lado)
+            let rawList = [];
+            if (Array.isArray(passo.imagens)) {
+              rawList = passo.imagens;
+            } else if (Array.isArray(passo.imagem)) {
+              rawList = passo.imagem;
+            } else if (typeof passo.imagens === 'string' && passo.imagens.trim() !== '') {
+              rawList = passo.imagens.split(',').map(s => s.trim());
+            } else if (typeof passo.imagem === 'string' && passo.imagem.trim() !== '') {
+              rawList = [passo.imagem.trim()];
+            } else if (typeof passo.imagem === 'object' && passo.imagem) {
+              rawList = [passo.imagem];
+            }
+
+            const stepImages = rawList
+              .map((item, idx) => {
+                if (!item) return null;
+                if (typeof item === 'string') {
+                  const src = item.trim();
+                  if (!src || src === mediaUrl) return null;
+                  return {
+                    src,
+                    titulo: rawList.length > 1 ? `Visualização ${idx + 1}` : `Tela do Sistema: ${passo.titulo}`,
+                    legenda: ''
+                  };
+                }
+                if (typeof item === 'object' && (item.src || item.url || item.imagem)) {
+                  const src = (item.src || item.url || item.imagem).trim();
+                  if (!src || src === mediaUrl) return null;
+                  return {
+                    src,
+                    titulo: item.titulo || (rawList.length > 1 ? `Visualização ${idx + 1}` : `Tela do Sistema: ${passo.titulo}`),
+                    legenda: item.legenda || ''
+                  };
+                }
+                return null;
+              })
+              .filter(Boolean);
+
+            let imgElement = '';
+            if (stepImages.length === 1) {
+              const img = stepImages[0];
+              const safeCaption = (img.titulo || passo.titulo || 'Tela do sistema').replace(/'/g, "\\'");
+              imgElement = `
+                <div class="mt-3.5 rounded-2xl overflow-hidden border border-warm-border bg-[#ffffff] max-w-3xl shadow-xs hover:border-primary/40 hover:shadow-sm transition-all group/img cursor-pointer" onclick="openImageLightbox('${img.src}', '${safeCaption}')" title="Clique para ampliar em alta resolução">
+                  <div class="px-4 py-2 bg-warm-surface border-b border-warm-border flex items-center justify-between text-[11px] text-warm-muted">
+                    <span class="flex items-center gap-1.5 font-bold text-warm-dark truncate">
+                      <span class="w-2 h-2 rounded-full bg-primary inline-block shrink-0"></span>
+                      <span class="truncate">${img.titulo}</span>
+                    </span>
+                    <span class="font-mono text-[10px] shrink-0 flex items-center gap-1 text-primary font-bold">
+                      <span>Passo ${passo.numero}</span>
+                      <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                    </span>
+                  </div>
+                  <div class="p-1.5 bg-[#ffffff] flex items-center justify-center">
+                    <img src="${img.src}" alt="${img.titulo}" class="w-full h-auto max-h-[500px] object-contain block rounded-xl group-hover/img:scale-[1.005] transition-transform duration-200" loading="lazy">
+                  </div>
+                  ${img.legenda ? `
+                    <div class="px-4 py-2 bg-warm-surface/80 border-t border-warm-border text-[11px] text-warm-muted flex items-start gap-1.5">
+                      <span class="material-symbols-outlined text-[15px] text-primary shrink-0 mt-0.5">info</span>
+                      <span>${parseMarkdown(img.legenda)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            } else if (stepImages.length >= 2) {
+              // Layout em Grid de 2 colunas lado a lado, estilo documentação operacional iTicket
+              imgElement = `
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
+                  ${stepImages.map((img, i) => {
+                    const safeCaption = (img.titulo || `Figura ${passo.numero}.${i + 1}`).replace(/'/g, "\\'");
+                    return `
+                      <div class="rounded-2xl overflow-hidden border border-warm-border bg-[#ffffff] shadow-xs hover:border-primary/50 hover:shadow-md transition-all flex flex-col group/img cursor-pointer" onclick="openImageLightbox('${img.src}', '${safeCaption}')" title="Clique para ampliar em alta resolução">
+                        <div class="px-3.5 py-2 bg-warm-surface border-b border-warm-border flex items-center justify-between text-[11px] text-warm-muted">
+                          <span class="flex items-center gap-1.5 font-bold text-warm-dark truncate">
+                            <span class="w-2 h-2 rounded-full bg-primary inline-block shrink-0"></span>
+                            <span class="truncate">${img.titulo}</span>
+                          </span>
+                          <span class="font-mono text-[10px] shrink-0 text-primary font-bold flex items-center gap-0.5">
+                            <span>Fig. ${passo.numero}.${i + 1}</span>
+                            <span class="material-symbols-outlined text-[13px]">zoom_in</span>
+                          </span>
+                        </div>
+                        <div class="flex-1 flex items-center justify-center bg-warm-surface/30 p-2 min-h-[170px]">
+                          <img src="${img.src}" alt="${img.titulo}" class="w-full h-auto max-h-[300px] object-contain rounded-xl block group-hover/img:scale-[1.01] transition-transform duration-200" loading="lazy">
+                        </div>
+                        <div class="px-3.5 py-2 bg-warm-surface/90 border-t border-warm-border text-[11px] text-warm-muted flex items-center justify-between gap-1">
+                          <span class="font-medium truncate">${img.legenda ? parseMarkdown(img.legenda) : `Fig ${passo.numero}.${i + 1}: ${img.titulo}`}</span>
+                          <span class="text-primary text-[10px] font-extrabold shrink-0 flex items-center gap-0.5">
+                            <span>Ver tela</span>
+                            <span>↗</span>
+                          </span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }
+
+            // Se o passo possuir blocos sequenciais (parágrafo + imagem + parágrafo + imagem)
+            let bodyContent = '';
+            if (passo.blocos && Array.isArray(passo.blocos) && passo.blocos.length > 0) {
+              bodyContent = passo.blocos.map((bloco, bIdx) => {
+                let blocoImg = '';
+                if (bloco.imagem) {
+                  const imgObj = typeof bloco.imagem === 'string' ? { src: bloco.imagem, titulo: bloco.titulo || `Visualização ${bIdx + 1}`, legenda: bloco.legenda || '' } : bloco.imagem;
+                  const safeCaption = (imgObj.titulo || `Visualização ${bIdx + 1}`).replace(/'/g, "\\'");
+                  blocoImg = `
+                    <div class="mt-3.5 mb-4 rounded-2xl overflow-hidden border border-warm-border bg-[#ffffff] max-w-3xl shadow-xs hover:border-primary/40 hover:shadow-sm transition-all group/img cursor-pointer" onclick="openImageLightbox('${imgObj.src}', '${safeCaption}')" title="Clique para ampliar em alta resolução">
+                      <div class="px-4 py-2 bg-warm-surface border-b border-warm-border flex items-center justify-between text-[11px] text-warm-muted">
+                        <span class="flex items-center gap-1.5 font-bold text-warm-dark truncate">
+                          <span class="w-2 h-2 rounded-full bg-primary inline-block shrink-0"></span>
+                          <span class="truncate">${imgObj.titulo || 'Tela do Sistema'}</span>
+                        </span>
+                        <span class="font-mono text-[10px] shrink-0 flex items-center gap-1 text-primary font-bold">
+                          <span>Passo ${passo.numero}${passo.blocos.length > 1 ? ` • Tela ${bIdx + 1}` : ''}</span>
+                          <span class="material-symbols-outlined text-[14px]">zoom_in</span>
+                        </span>
+                      </div>
+                      <div class="p-1.5 bg-[#ffffff] flex items-center justify-center">
+                        <img src="${imgObj.src}" alt="${imgObj.titulo || 'Tela do sistema'}" class="w-full h-auto max-h-[500px] object-contain block rounded-xl group-hover/img:scale-[1.005] transition-transform duration-200" loading="lazy">
+                      </div>
+                      ${imgObj.legenda ? `
+                        <div class="px-4 py-2 bg-warm-surface/80 border-t border-warm-border text-[11px] text-warm-muted flex items-start gap-1.5">
+                          <span class="material-symbols-outlined text-[15px] text-primary shrink-0 mt-0.5">info</span>
+                          <span>${parseMarkdown(imgObj.legenda)}</span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="${bIdx > 0 ? 'mt-4 pt-3 border-t border-warm-border/50' : ''}">
+                    ${bloco.subtitulo ? `<h5 class="text-xs font-bold text-warm-dark mb-1.5 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>${parseMarkdown(bloco.subtitulo)}</span></h5>` : ''}
+                    <div class="text-xs md:text-sm text-warm-dark/85 leading-relaxed tracking-[0.015em]">${parseMarkdown(bloco.texto || bloco.descricao || '')}</div>
+                    ${blocoImg}
+                  </div>
+                `;
+              }).join('');
+            } else {
+              bodyContent = `
+                <div class="text-xs md:text-sm text-warm-dark/85 leading-relaxed tracking-[0.015em]">${parseMarkdown(passo.descricao)}</div>
+                ${imgElement}
+              `;
+            }
+
+            const isLast = index === artigo.passos.length - 1;
+            div.innerHTML = `
+              ${!isLast ? '<div class="absolute left-[15px] top-7 bottom-0 w-[2px] bg-warm-border"></div>' : ''}
+              <div class="absolute left-0 top-0.5 w-8 h-8 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center border border-primary/30 shadow-xs ring-4 ring-warm-card">
+                ${passo.numero}
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-sm md:text-base font-bold text-warm-dark mb-1 tracking-[0.01em]">${parseMarkdown(passo.titulo)}</h4>
+                ${bodyContent}
+                ${passo.rodape ? `<div class="mt-3 text-xs md:text-sm text-warm-dark/85 leading-relaxed tracking-[0.015em]">${parseMarkdown(passo.rodape)}</div>` : ''}
+              </div>
+            `;
+            stepsContainer.appendChild(div);
+          });
+        }
+
+        // Dica de Ouro
+        if (artigo.dicaOuro && artigo.dicaOuro.trim() !== '') {
+          document.getElementById('dica-container').classList.remove('hidden');
+          document.getElementById('dica-text').innerHTML = parseMarkdown(artigo.dicaOuro);
+        }
+
+        // Caixa de Alerta
+        const alertaContainer = document.getElementById('alerta-container');
+        if (alertaContainer && artigo.alerta && artigo.alerta.trim() !== '') {
+          alertaContainer.classList.remove('hidden');
+          const alertaText = document.getElementById('alerta-text');
+          if (alertaText) alertaText.innerHTML = parseMarkdown(artigo.alerta);
+        }
+
+        // Fechamento de Apoio
+        const fechamentoContainer = document.getElementById('fechamento-container');
+        if (fechamentoContainer && artigo.fechamento && artigo.fechamento.trim() !== '') {
+          fechamentoContainer.classList.remove('hidden');
+          const fechamentoText = document.getElementById('fechamento-text');
+          if (fechamentoText) fechamentoText.innerHTML = parseMarkdown(artigo.fechamento);
+        }
+
+        // Artigos Relacionados
+        const relGrid = document.getElementById('relacionados-grid');
+        relGrid.innerHTML = '';
+        if (artigo.relacionados && artigo.relacionados.length > 0) {
+          artigo.relacionados.forEach(rel => {
+            const a = document.createElement('a');
+            a.href = `artigo.html?id=${rel.id}`;
+            a.className = 'p-4 bg-warm-card rounded-2xl border border-warm-border hover:border-primary/50 hover:shadow-md transition-all flex items-center justify-between group';
+            a.innerHTML = `
+              <span class="text-xs md:text-sm font-bold text-warm-dark group-hover:text-primary transition-colors">${rel.titulo}</span>
+              <span class="text-primary font-bold text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            `;
+            relGrid.appendChild(a);
+          });
+        }
+
+      } catch (err) {
+        console.error('Erro ao carregar o artigo:', err);
+        document.getElementById('article-title').innerText = 'Erro de Carregamento';
+        document.getElementById('article-desc').innerText = 'Falha ao processar o arquivo artigos.json. Verifique se o formato JSON está correto no GitHub.';
+      }
+    });
+
+    function handleFeedback(isPositive) {
+      document.getElementById('feedback-actions').classList.add('hidden');
+      document.getElementById('feedback-thanks').classList.remove('hidden');
+    }
+
+    // Funções do Lightbox de Imagens
+    function openImageLightbox(src, caption) {
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('lightboxImage');
+      const cap = document.getElementById('lightboxCaption');
+      if (!modal || !img) return;
+      img.src = src;
+      img.alt = caption || 'Visualização do sistema';
+      if (cap) cap.textContent = caption || 'Visualização da Tela do Sistema';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageLightbox(e) {
+      if (e && e.target && e.target.closest('#lightboxContentCard') && !e.target.closest('#closeLightboxBtn')) {
+        return;
+      }
+      const modal = document.getElementById('imageLightboxModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeImageLightbox();
+    });
+  </script>
+
+  <!-- Modal Lightbox para Ampliar Imagens dos Passos em Alta Resolução -->
+  <div id="imageLightboxModal" class="hidden fixed inset-0 z-50 bg-warm-dark/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 transition-all duration-200" onclick="closeImageLightbox(event)">
+    <div id="lightboxContentCard" class="relative max-w-5xl w-full max-h-[92vh] flex flex-col bg-warm-card rounded-3xl border border-warm-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div class="px-5 py-3.5 bg-warm-surface border-b border-warm-border flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0 pr-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block shrink-0"></span>
+          <span id="lightboxCaption" class="text-xs sm:text-sm font-bold text-warm-dark truncate">Visualização da Tela</span>
+        </div>
+        <button id="closeLightboxBtn" type="button" onclick="closeImageLightbox()" class="w-8 h-8 rounded-full bg-warm-card border border-warm-border text-warm-muted hover:text-warm-dark hover:bg-warm-surface flex items-center justify-center transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 overflow-auto flex items-center justify-center bg-[#ffffff]/60 max-h-[calc(92vh-60px)]">
+        <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-2xl shadow-xs">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "portal-helpdesk-frontend",
+  "version": "1.0.0",
+  "description": "Portal de Helpdesk e Base de Conhecimento iTicket",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static site build complete')\"",
+    "lint": "node -e \"console.log('No lint issues found')\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

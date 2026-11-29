@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrir Chamado Operacional | iTicket • Casa cheia. Operação leve.</title>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#d61d57",
+            "primary-hover": "#b80047",
+            "primary-dark": "#9b003b",
+            "primary-light": "#fff0f3",
+            "primary-fixed": "#ffe4e8",
+            "primary-border": "#f8c5cf",
+            "warm-bg": "#fcf9f5",
+            "warm-surface": "#faf7f2",
+            "warm-card": "#ffffff",
+            "warm-border": "#eae6df",
+            "warm-border-strong": "#ddd7ce",
+            "warm-muted": "#756f68",
+            "warm-dark": "#1e1b18",
+            "dark-pill": "#191516",
+            surface: "#fcf9f5",
+            "surface-container": "#f4efe9",
+            "surface-container-low": "#faf7f2",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#eae6df",
+            "on-surface": "#1e1b18",
+            "on-surface-variant": "#6e6862",
+            secondary: "#d61d57",
+            tertiary: "#16803c"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+            serif: ["'Newsreader'", "Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-warm-bg font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-[#ffe4e8] selection:text-[#b80047]">
+
+  <!-- Header Fixo Alinhado à Nova Marca -->
+  <header class="sticky top-0 z-50 bg-[#fcf9f5]/92 backdrop-blur-xl border-b border-warm-border shadow-[0_1px_8px_rgba(30,27,24,0.03)]">
+    <div class="max-w-7xl mx-auto h-16 px-4 md:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-6 md:gap-8">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <!-- Símbolo Oficial iTicket -->
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#d61d57] to-[#b80047] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-[19px] tracking-tight text-warm-dark">iTicket</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-primary-fixed text-[#b80047] tracking-wider uppercase">Ajuda</span>
+            </div>
+            <span class="hidden sm:inline-block text-[10px] text-warm-muted font-medium">Feita para quem vive de servir bem</span>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-6">
+          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="index.html">Início</a>
+          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="faq.html">Módulos</a>
+          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="meus-chamados.html">Meus Chamados</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-surface border border-warm-border text-xs font-semibold text-tertiary">
+          <span class="w-2 h-2 rounded-full bg-tertiary inline-block animate-pulse"></span>
+          <span>Plantão Operacional Ativo</span>
+        </div>
+        <a href="meus-chamados.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-warm-muted hover:text-warm-dark px-3 py-2 rounded-full border border-warm-border hover:border-warm-border-strong transition-all">
+          <span>Consultar Chamados</span>
+          <span class="text-primary font-bold text-sm">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      
+      <!-- Cabeçalho do Formulário -->
+      <div class="mb-8">
+        <a href="index.html" class="inline-flex items-center gap-1 text-xs font-semibold text-warm-muted hover:text-primary mb-3 transition-colors group">
+          <span class="text-sm transition-transform group-hover:-translate-x-1">←</span>
+          <span>Voltar para o início</span>
+        </a>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary text-[11px] font-bold uppercase tracking-wider mb-2">
+          <span>✳</span> Abertura de Chamado Técnico
+        </div>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-warm-dark tracking-tight">
+          Como podemos <span class="font-serif italic font-normal text-primary">ajudar seu estabelecimento?</span>
+        </h1>
+        <p class="text-warm-muted text-xs sm:text-sm mt-1.5 leading-relaxed">
+          Preencha os detalhes da sua demanda operacional. Nossa equipe especializada em bares, restaurantes e eventos responde prontamente.
+        </p>
+      </div>
+
+      <!-- Alerta de Sucesso (oculto por padrão) -->
+      <div id="successAlert" class="hidden mb-6 p-5 rounded-2xl bg-[#e8f6ed] border border-[#a8e2bc] text-[#0f5b2c]">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-[24px] text-[#16803c]">check_circle</span>
+          <div class="flex-1">
+            <h3 class="text-sm font-bold">Chamado registrado com sucesso!</h3>
+            <p class="text-xs text-[#1e6f3b] mt-0.5">Seu número de protocolo é <strong id="newTicketId" class="font-mono">#TK-1085</strong>. Nossa equipe entrará em contato via e-mail e você pode acompanhar na tela "Meus Chamados".</p>
+            <div class="mt-3 flex gap-3">
+              <a href="meus-chamados.html" class="inline-flex items-center gap-1 bg-[#16803c] text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-[#10622d] transition-colors">
+                Ver Meus Chamados ↗
+              </a>
+              <button type="button" onclick="resetForm()" class="text-xs font-semibold text-[#16803c] underline hover:no-underline">
+                Abrir outro chamado
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário de Ticket -->
+      <form id="ticketForm" class="bg-warm-card border border-warm-border rounded-3xl shadow-xs p-6 sm:p-8 space-y-6">
+        
+        <!-- Grid de Dados de Contato -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="nome" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+              Seu Nome Completo *
+            </label>
+            <input 
+              type="text" 
+              id="nome" 
+              name="nome" 
+              required
+              placeholder="Ex: Carlos Eduardo" 
+              class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark placeholder:text-warm-muted/60 transition-all"
+            >
+          </div>
+
+          <div>
+            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+              E-mail de Contato *
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              required
+              placeholder="carlos@seurestaurante.com.br" 
+              class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark placeholder:text-warm-muted/60 transition-all"
+            >
+          </div>
+        </div>
+
+        <!-- Dados do Estabelecimento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="estabelecimento" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+              Nome do Estabelecimento *
+            </label>
+            <input 
+              type="text" 
+              id="estabelecimento" 
+              name="estabelecimento" 
+              required
+              placeholder="Ex: Bar do Ponto - Unidade Savassi" 
+              class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark placeholder:text-warm-muted/60 transition-all"
+            >
+          </div>
+
+          <div>
+            <label for="whatsapp" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+              WhatsApp de Contato (com DDD) *
+            </label>
+            <input 
+              type="tel" 
+              id="whatsapp" 
+              name="whatsapp" 
+              required
+              placeholder="(31) 98765-4321" 
+              class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark placeholder:text-warm-muted/60 transition-all"
+            >
+          </div>
+        </div>
+
+        <!-- Categoria e Urgência -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="categoria" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+              Módulo / Categoria *
+            </label>
+            <select 
+              id="categoria" 
+              name="categoria" 
+              required 
+              class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark transition-all"
+            >
+              <option value="" disabled selected>Selecione o módulo afetado</option>
+              <option value="Configurações">Configurações da Loja & Equipe</option>
+              <option value="Cardápio">Produtos, Cardápio & Estoque</option>
+              <option value="Financeiro">Financeiro, Pré-Autorizadas & Repasses</option>
+              <option value="Relatórios">Relatórios de Vendas & Comissões</option>
+              <option value="KDS">Operação e Cozinha</option>
+              <option value="Maquininhas">Maquininhas / POS / Impressora</option>
+              <option value="Outros">Outros Assuntos</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="urgencia" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+              Impacto na Operação *
+            </label>
+            <select 
+              id="urgencia" 
+              name="urgencia" 
+              required 
+              class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark transition-all"
+            >
+              <option value="baixa">Baixa — Dúvida de uso ou configuração simples</option>
+              <option value="media" selected>Média — Impacto parcial sem travar o salão</option>
+              <option value="alta">Alta — Operação com lentidão ou erro importante</option>
+              <option value="critica">Crítica — Casa aberta e atendimento impossibilitado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Assunto -->
+        <div>
+          <label for="assunto" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+            Resumo do Problema / Dúvida *
+          </label>
+          <input 
+            type="text" 
+            id="assunto" 
+            name="assunto" 
+            required
+            placeholder="Ex: Erro ao imprimir comanda de bar na impressora de rede" 
+            class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark placeholder:text-warm-muted/60 transition-all"
+          >
+        </div>
+
+        <!-- Descrição Detalhada -->
+        <div>
+          <label for="descricao" class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+            Descrição Detalhada *
+          </label>
+          <textarea 
+            id="descricao" 
+            name="descricao" 
+            rows="5" 
+            required
+            placeholder="Descreva o que ocorreu, horários, mensagem de erro exibida na tela e quais terminais foram afetados..." 
+            class="w-full px-4 py-3 rounded-2xl bg-warm-surface border border-warm-border focus:border-primary focus:bg-warm-card focus:outline-none text-xs md:text-sm text-warm-dark placeholder:text-warm-muted/60 transition-all"
+          ></textarea>
+        </div>
+
+        <!-- Área de Upload (Drag and Drop) -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
+            Anexos (Fotos da tela, foto do cupom impresso ou relatórios)
+          </label>
+          <div 
+            id="dropZone" 
+            class="border-2 border-dashed border-warm-border hover:border-primary rounded-2xl p-6 text-center bg-warm-surface hover:bg-[#fff0f3]/50 transition-colors cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[36px] text-warm-muted mb-2">cloud_upload</span>
+            <p class="text-xs md:text-sm font-bold text-warm-dark">Arraste fotos e comprovantes aqui ou <span class="text-primary underline">clique para selecionar</span></p>
+            <p class="text-[11px] text-warm-muted mt-1">PNG, JPG, PDF até 10MB</p>
+            <input type="file" id="fileInput" class="hidden" multiple accept="image/*,.pdf">
+          </div>
+          <ul id="fileList" class="mt-3 space-y-2 text-xs text-warm-dark"></ul>
+        </div>
+
+        <!-- Ações do Formulário -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-warm-border">
+          <a href="index.html" class="px-5 py-2.5 rounded-full border border-warm-border text-warm-muted hover:text-warm-dark hover:bg-warm-surface text-xs font-bold transition-colors">
+            Cancelar
+          </a>
+          <button 
+            type="submit" 
+            class="inline-flex items-center gap-2 bg-dark-pill hover:bg-black text-white font-bold text-xs px-6 py-3 rounded-full shadow-xs hover:shadow transition-all group"
+          >
+            <span>Enviar Chamado</span>
+            <span class="text-[#d61d57] font-bold text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Rodapé Completo Institucional -->
+  <footer class="w-full bg-[#faf7f2] border-t border-warm-border pt-12 pb-8 px-6 lg:px-12 text-warm-muted mt-auto">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Coluna 1: Marca & Assinatura -->
+        <div class="md:col-span-1 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xs">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+              </svg>
+            </div>
+            <span class="font-extrabold text-lg tracking-tight text-warm-dark">iTicket</span>
+          </div>
+          <p class="text-xs text-warm-muted leading-relaxed">
+            Tecnologia e operação inteligente para quem vive de hospitalidade, bares, restaurantes e eventos.
+          </p>
+        </div>
+
+        <!-- Coluna 2: Módulos -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+            <span>✳</span> Módulos
+          </div>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="categoria.html?id=configuracoes" class="hover:text-primary transition-colors">Configurações da Loja ↗</a></li>
+            <li><a href="categoria.html?id=produtos" class="hover:text-primary transition-colors">Produtos &amp; Cardápio ↗</a></li>
+            <li><a href="categoria.html?id=financeiro" class="hover:text-primary transition-colors">Financeiro &amp; Repasses ↗</a></li>
+            <li><a href="categoria.html?id=relatorios" class="hover:text-primary transition-colors">Relatórios de Vendas ↗</a></li>
+            <li><a href="categoria.html?id=kds" class="hover:text-primary transition-colors">Operação e Cozinha ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Suporte & Atendimento -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+            <span>✳</span> Suporte Técnico
+          </div>
+          <ul class="space-y-1.5 text-xs">
+            <li><a href="novo-ticket.html" class="hover:text-primary transition-colors font-semibold text-warm-dark">Abrir Chamado Técnico ↗</a></li>
+            <li><a href="meus-chamados.html" class="hover:text-primary transition-colors">Consultar Chamados ↗</a></li>
+            <li class="pt-1 text-warm-muted">Plantão de atendimento:</li>
+            <li class="font-medium text-warm-dark">suporte@iticket.live</li>
+            <li class="font-medium text-warm-dark">+55 (31) 97514-9565</li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Institucional & Belo Horizonte -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+            <span>✳</span> Institucional
+          </div>
+          <div class="text-xs space-y-1 text-warm-muted">
+            <p class="font-bold text-warm-dark">iTicket Tecnologia LTDA</p>
+            <p>Rua Professora Bartira Mourão, 386</p>
+            <p>Bairro Buritis • CEP 30492-025</p>
+            <p class="font-semibold text-warm-dark">Belo Horizonte, MG</p>
+            <p class="pt-2 text-[11px] text-warm-muted/80">Feito com cuidado e hospitalidade em Minas Gerais.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-warm-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warm-muted">
+        <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
+        <div class="flex items-center gap-4">
+          <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
+          <a href="#" class="hover:text-primary transition-colors">Termos de Uso</a>
+          <a href="#" class="hover:text-primary transition-colors">Privacidade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Manipulação do Upload Drag and Drop
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const ticketForm = document.getElementById('ticketForm');
+    const successAlert = document.getElementById('successAlert');
+    const newTicketIdSpan = document.getElementById('newTicketId');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+      displayFiles(e.target.files);
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-primary', 'bg-[#fff0f3]');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-primary', 'bg-[#fff0f3]');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-primary', 'bg-[#fff0f3]');
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        displayFiles(e.dataTransfer.files);
+      }
+    });
+
+    function displayFiles(files) {
+      fileList.innerHTML = '';
+      Array.from(files).forEach(file => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center gap-2 text-primary bg-[#fff0f3] border border-primary/20 px-3 py-1.5 rounded-xl w-fit font-medium text-xs';
+        li.innerHTML = `<span class="material-symbols-outlined text-[16px]">attach_file</span> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        fileList.appendChild(li);
+      });
+    }
+
+    // Gravação no localStorage e feedback imediato
+    ticketForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const ticketId = '#TK-' + Math.floor(1000 + Math.random() * 9000);
+      const newTicket = {
+        id: ticketId,
+        assunto: document.getElementById('assunto').value,
+        categoria: document.getElementById('categoria').value,
+        estabelecimento: document.getElementById('estabelecimento').value,
+        urgencia: document.getElementById('urgencia').value,
+        descricao: document.getElementById('descricao').value,
+        data: 'Hoje às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        status: 'aberto'
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem('iticket_chamados') || '[]');
+        saved.unshift(newTicket);
+        localStorage.setItem('iticket_chamados', JSON.stringify(saved));
+      } catch (err) {
+        console.error('Erro ao salvar no localStorage', err);
+      }
+
+      newTicketIdSpan.textContent = ticketId;
+      successAlert.classList.remove('hidden');
+      ticketForm.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function resetForm() {
+      ticketForm.reset();
+      fileList.innerHTML = '';
+      successAlert.classList.add('hidden');
+      ticketForm.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

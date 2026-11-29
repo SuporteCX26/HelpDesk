@@ -1,0 +1,8 @@
+{
+  "name": "Central de Ajuda iTicket Help",
+  "description": "Portal de helpdesk e base de conhecimento com manuais, busca de tutoriais e abertura de chamados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
