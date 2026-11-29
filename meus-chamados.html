@@ -293,64 +293,29 @@
         <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
         <div class="flex items-center gap-4">
           <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
-          <a href="#" class="hover:text-primary transition-colors">Termos de Uso</a>
-          <a href="#" class="hover:text-primary transition-colors">Privacidade</a>
+          <a href="termos.html" class="hover:text-primary transition-colors">Termos de Uso</a>
+          <a href="privacidade.html" class="hover:text-primary transition-colors">Privacidade</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="js/tickets-service.js"></script>
   <!-- Lógica de Filtro e Carregamento de Tickets -->
   <script>
-    const defaultTickets = [
-      {
-        id: "#TK-1082",
-        assunto: "Dúvida sobre fechamento de turno e conferência de maquininhas",
-        categoria: "Relatórios & Fechamento",
-        estabelecimento: "Bar do Ponto - Savassi",
-        data: "Hoje às 14:20",
-        status: "aberto",
-        descricao: "Precisamos entender como exportar o relatório consolidado com a segregação de gorjetas dos garçons no turno da noite."
-      },
-      {
-        id: "#TK-1079",
-        assunto: "Solicitação de alteração no limite de usuários do módulo Cozinha (KDS)",
-        categoria: "Equipe & Permissões",
-        estabelecimento: "Restaurante Estação Grill",
-        data: "Ontem às 18:45",
-        status: "pendente",
-        descricao: "Adicionamos dois novos cozinheiros no turno e precisamos criar logins independentes na tela do KDS."
-      },
-      {
-        id: "#TK-1065",
-        assunto: "Atualização da logo no comprovante impresso de comanda",
-        categoria: "Configurações da Loja",
-        estabelecimento: "Pizzaria della Nonna",
-        data: "02 de Set, 2026",
-        status: "atendimento",
-        descricao: "Enviamos o novo arquivo monocromático para impressão térmica em bobina de 80mm."
-      },
-      {
-        id: "#TK-0980",
-        assunto: "Configuração de taxa de serviço de 10% nas comandas de salão",
-        categoria: "Financeiro & Repasses",
-        estabelecimento: "Vila Bohemia Boteco",
-        data: "28 de Ago, 2026",
-        status: "resolvido",
-        descricao: "Regra operacional cadastrada e validada com sucesso em todos os terminais do salão."
-      }
-    ];
-
     let allTickets = [];
 
     function initTickets() {
-      try {
-        const local = JSON.parse(localStorage.getItem('iticket_chamados') || '[]');
-        allTickets = [...local, ...defaultTickets];
-      } catch(e) {
-        allTickets = [...defaultTickets];
+      if (window.ticketsService) {
+        allTickets = window.ticketsService.getTicketsLocal();
+      } else {
+        try {
+          allTickets = JSON.parse(localStorage.getItem('iticket_chamados') || '[]');
+        } catch(e) {
+          allTickets = [];
+        }
       }
-      renderTickets('all', '');
+      renderTickets(currentFilter, searchInput ? searchInput.value : '');
       updateCounts();
     }
 
