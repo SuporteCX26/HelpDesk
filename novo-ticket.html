@@ -131,6 +131,15 @@
         </div>
       </div>
 
+      <!-- Alerta Empático para Urgência Crítica -->
+      <div id="criticalEmpathyAlert" class="hidden mb-6 p-4 rounded-2xl bg-[#fff0f3] border border-[#f8c5cf] text-[#9b003b] text-xs flex items-start gap-3">
+        <div class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center shrink-0 font-bold text-xs">!</div>
+        <div>
+          <strong class="font-bold block mb-0.5">Entendemos que isso trava a sua operação.</strong>
+          <span>Chamados com urgência crítica recebem prioridade máxima e acionam o plantão operacional da iTicket imediatamente.</span>
+        </div>
+      </div>
+
       <!-- Formulário de Ticket -->
       <form id="ticketForm" class="bg-warm-card border border-warm-border rounded-3xl shadow-xs p-6 sm:p-8 space-y-6">
         
@@ -267,21 +276,25 @@
           ></textarea>
         </div>
 
-        <!-- Área de Upload (Drag and Drop) -->
+        <!-- Área de Upload (Drag and Drop com Validação Segura) -->
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-warm-dark mb-2">
             Anexos (Fotos da tela, foto do cupom impresso ou relatórios)
           </label>
           <div 
             id="dropZone" 
-            class="border-2 border-dashed border-warm-border hover:border-primary rounded-2xl p-6 text-center bg-warm-surface hover:bg-[#fff0f3]/50 transition-colors cursor-pointer"
+            role="button"
+            tabindex="0"
+            aria-label="Área para anexar arquivos. Clique ou arraste imagens e documentos aqui."
+            class="border-2 border-dashed border-warm-border hover:border-primary rounded-2xl p-6 text-center bg-warm-surface hover:bg-[#fff0f3]/50 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <span class="material-symbols-outlined text-[36px] text-warm-muted mb-2">cloud_upload</span>
             <p class="text-xs md:text-sm font-bold text-warm-dark">Arraste fotos e comprovantes aqui ou <span class="text-primary underline">clique para selecionar</span></p>
-            <p class="text-[11px] text-warm-muted mt-1">PNG, JPG, PDF até 10MB</p>
-            <input type="file" id="fileInput" class="hidden" multiple accept="image/*,.pdf">
+            <p class="text-[11px] text-warm-muted mt-1">PNG, JPG, PDF até 10MB (máximo de 5 arquivos)</p>
+            <input type="file" id="fileInput" class="hidden" multiple accept=".png,.jpg,.jpeg,.pdf">
           </div>
-          <ul id="fileList" class="mt-3 space-y-2 text-xs text-warm-dark"></ul>
+          <div id="fileUploadError" role="alert" aria-live="assertive" class="hidden mt-2 p-3 rounded-2xl bg-[#fff0f3] border border-[#f8c5cf] text-xs text-[#9b003b]"></div>
+          <ul id="fileList" class="mt-3 space-y-2 text-xs text-warm-dark" aria-live="polite"></ul>
         </div>
 
         <!-- Ações do Formulário -->
@@ -291,9 +304,10 @@
           </a>
           <button 
             type="submit" 
-            class="inline-flex items-center gap-2 bg-dark-pill hover:bg-black text-white font-bold text-xs px-6 py-3 rounded-full shadow-xs hover:shadow transition-all group"
+            id="submitBtn"
+            class="inline-flex items-center gap-2 bg-dark-pill hover:bg-black text-white font-bold text-xs px-6 py-3 rounded-full shadow-xs hover:shadow transition-all group disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <span>Enviar Chamado</span>
+            <span id="submitBtnText">Enviar Chamado</span>
             <span class="text-[#d61d57] font-bold text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
           </button>
         </div>
@@ -369,26 +383,52 @@
         <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
         <div class="flex items-center gap-4">
           <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
-          <a href="#" class="hover:text-primary transition-colors">Termos de Uso</a>
-          <a href="#" class="hover:text-primary transition-colors">Privacidade</a>
+          <a href="termos.html" class="hover:text-primary transition-colors">Termos de Uso</a>
+          <a href="privacidade.html" class="hover:text-primary transition-colors">Privacidade</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="js/tickets-service.js"></script>
   <script>
     // Manipulação do Upload Drag and Drop
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const fileList = document.getElementById('fileList');
+    const fileUploadError = document.getElementById('fileUploadError');
     const ticketForm = document.getElementById('ticketForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
     const successAlert = document.getElementById('successAlert');
     const newTicketIdSpan = document.getElementById('newTicketId');
+    const urgenciaSelect = document.getElementById('urgencia');
+    const criticalEmpathyAlert = document.getElementById('criticalEmpathyAlert');
+
+    const MAX_FILE_SIZE = 10 * 1024 * 1024;
+    const ALLOWED_EXTS = ['png', 'jpg', 'jpeg', 'pdf'];
+    const MAX_FILES = 5;
+    let selectedFiles = [];
+
+    // Alerta empático para urgência crítica
+    urgenciaSelect.addEventListener('change', () => {
+      if (urgenciaSelect.value === 'critica') {
+        criticalEmpathyAlert.classList.remove('hidden');
+      } else {
+        criticalEmpathyAlert.classList.add('hidden');
+      }
+    });
 
     dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
 
     fileInput.addEventListener('change', (e) => {
-      displayFiles(e.target.files);
+      handleFiles(Array.from(e.target.files));
     });
 
     dropZone.addEventListener('dragover', (e) => {
@@ -403,57 +443,122 @@
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropZone.classList.remove('border-primary', 'bg-[#fff0f3]');
-      if (e.dataTransfer.files.length) {
-        fileInput.files = e.dataTransfer.files;
-        displayFiles(e.dataTransfer.files);
+      if (e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFiles(Array.from(e.dataTransfer.files));
       }
     });
 
-    function displayFiles(files) {
+    function handleFiles(files) {
+      fileUploadError.classList.add('hidden');
+      fileUploadError.textContent = '';
+
+      if (selectedFiles.length + files.length > MAX_FILES) {
+        fileUploadError.textContent = `Você pode anexar no máximo ${MAX_FILES} arquivos.`;
+        fileUploadError.classList.remove('hidden');
+        return;
+      }
+
+      for (const file of files) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (!ALLOWED_EXTS.includes(ext)) {
+          fileUploadError.textContent = `O arquivo "${file.name}" não é um formato suportado (apenas PNG, JPG e PDF).`;
+          fileUploadError.classList.remove('hidden');
+          return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          fileUploadError.textContent = `O arquivo "${file.name}" ultrapassa o limite de 10 MB.`;
+          fileUploadError.classList.remove('hidden');
+          return;
+        }
+
+        selectedFiles.push(file);
+      }
+
+      renderFileList();
+    }
+
+    function renderFileList() {
       fileList.innerHTML = '';
-      Array.from(files).forEach(file => {
+      selectedFiles.forEach((file, index) => {
         const li = document.createElement('li');
-        li.className = 'flex items-center gap-2 text-primary bg-[#fff0f3] border border-primary/20 px-3 py-1.5 rounded-xl w-fit font-medium text-xs';
-        li.innerHTML = `<span class="material-symbols-outlined text-[16px]">attach_file</span> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        li.className = 'flex items-center justify-between gap-2 text-primary bg-[#fff0f3] border border-primary/20 px-3 py-1.5 rounded-xl w-full sm:w-fit font-medium text-xs';
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'flex items-center gap-1.5 truncate';
+
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined text-[16px] shrink-0';
+        icon.textContent = file.name.endsWith('.pdf') ? 'description' : 'attach_file';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'truncate';
+        nameSpan.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+
+        infoDiv.appendChild(icon);
+        infoDiv.appendChild(nameSpan);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'text-warm-muted hover:text-primary transition-colors p-1 ml-2';
+        removeBtn.setAttribute('aria-label', `Remover anexo ${file.name}`);
+        removeBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">close</span>';
+        removeBtn.addEventListener('click', () => {
+          selectedFiles.splice(index, 1);
+          renderFileList();
+        });
+
+        li.appendChild(infoDiv);
+        li.appendChild(removeBtn);
         fileList.appendChild(li);
       });
     }
 
-    // Gravação no localStorage e feedback imediato
-    ticketForm.addEventListener('submit', (e) => {
+    // Gravação no ticketsService (Supabase + localStorage)
+    ticketForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const ticketId = '#TK-' + Math.floor(1000 + Math.random() * 9000);
-      const newTicket = {
-        id: ticketId,
-        assunto: document.getElementById('assunto').value,
-        categoria: document.getElementById('categoria').value,
-        estabelecimento: document.getElementById('estabelecimento').value,
-        urgencia: document.getElementById('urgencia').value,
-        descricao: document.getElementById('descricao').value,
-        data: 'Hoje às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-        status: 'aberto'
-      };
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'Enviando chamado...';
 
       try {
-        const saved = JSON.parse(localStorage.getItem('iticket_chamados') || '[]');
-        saved.unshift(newTicket);
-        localStorage.setItem('iticket_chamados', JSON.stringify(saved));
-      } catch (err) {
-        console.error('Erro ao salvar no localStorage', err);
-      }
+        const ticketData = {
+          nome: document.getElementById('nome').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          estabelecimento: document.getElementById('estabelecimento').value.trim(),
+          whatsapp: document.getElementById('whatsapp') ? document.getElementById('whatsapp').value.trim() : '',
+          categoria: document.getElementById('categoria').value,
+          categoriaNome: document.getElementById('categoria').options[document.getElementById('categoria').selectedIndex].text,
+          urgencia: document.getElementById('urgencia').value,
+          assunto: document.getElementById('assunto').value.trim(),
+          descricao: document.getElementById('descricao').value.trim(),
+          anexos: selectedFiles.map(f => f.name)
+        };
 
-      newTicketIdSpan.textContent = ticketId;
-      successAlert.classList.remove('hidden');
-      ticketForm.classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+        const result = await window.ticketsService.createTicket(ticketData);
+
+        newTicketIdSpan.textContent = result.id;
+        successAlert.classList.remove('hidden');
+        ticketForm.classList.add('hidden');
+        criticalEmpathyAlert.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        console.error('Erro ao enviar chamado:', err);
+        alert('Ocorreu um erro ao registrar o chamado. Por favor, tente novamente.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Enviar Chamado';
+      }
     });
 
     function resetForm() {
       ticketForm.reset();
-      fileList.innerHTML = '';
+      selectedFiles = [];
+      renderFileList();
       successAlert.classList.add('hidden');
       ticketForm.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
