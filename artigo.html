@@ -338,20 +338,45 @@
           <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
           <div class="flex items-center gap-4">
             <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
-            <a href="#" class="hover:text-primary transition-colors">Termos de Uso</a>
-            <a href="#" class="hover:text-primary transition-colors">Privacidade</a>
+            <a href="termos.html" class="hover:text-primary transition-colors">Termos de Uso</a>
+            <a href="privacidade.html" class="hover:text-primary transition-colors">Privacidade</a>
           </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- Script JS com Tratamento de Erros de Leitura -->
+  <!-- Script JS com Tratamento de Erros e Segurança (XSS) -->
   <script>
+    function escapeHTML(str) {
+      if (!str || typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function isValidVideoUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      try {
+        const parsed = new URL(url.trim());
+        const isHttps = parsed.protocol === 'https:';
+        const hostname = parsed.hostname.toLowerCase();
+        const isYouTube = hostname === 'www.youtube.com' || hostname === 'youtube.com' || hostname === 'youtu.be' || hostname === 'www.youtube-nocookie.com';
+        const isVimeo = hostname === 'player.vimeo.com' || hostname === 'vimeo.com';
+        return isHttps && (isYouTube || isVimeo);
+      } catch (e) {
+        return false;
+      }
+    }
+
     function parseMarkdown(text) {
       if (!text || typeof text !== 'string') return '';
-      // Substitui links no formato [texto](url)
-      let formatted = text.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-primary hover:underline font-bold inline-flex items-center gap-0.5">$1 <span class="text-xs">↗</span></a>');
+      const escaped = escapeHTML(text);
+      // Substitui links no formato [texto](url) com url segura
+      let formatted = escaped.replace(/\[(.*?)\]\((https?:\/\/.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-bold inline-flex items-center gap-0.5">$1 <span class="text-xs">↗</span></a>');
       // Substitui negrito **texto**
       formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-warm-dark">$1</strong>');
       // Substitui itálico *texto*
@@ -391,10 +416,12 @@
         document.getElementById('article-title').innerText = artigo.titulo || '';
         document.getElementById('article-desc').innerHTML = parseMarkdown(artigo.descricao);
 
-        // Vídeo Principal Embed
-        if (artigo.videoUrl && artigo.videoUrl.trim() !== '') {
+        // Vídeo Principal Embed (apenas YouTube e Vimeo)
+        if (artigo.videoUrl && isValidVideoUrl(artigo.videoUrl)) {
           document.getElementById('video-container').classList.remove('hidden');
-          document.getElementById('article-video').src = artigo.videoUrl;
+          document.getElementById('article-video').src = artigo.videoUrl.trim();
+        } else {
+          document.getElementById('video-container').classList.add('hidden');
         }
 
         // Pré-requisitos
