@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Termos de Uso | iTicket • Casa cheia. Operação leve.</title>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#d61d57",
+            "primary-hover": "#b80047",
+            "primary-dark": "#9b003b",
+            "warm-bg": "#fcf9f5",
+            "warm-surface": "#faf7f2",
+            "warm-card": "#ffffff",
+            "warm-border": "#eae6df",
+            "warm-muted": "#756f68",
+            "warm-dark": "#1e1b18",
+            "dark-pill": "#191516"
+          },
+          fontFamily: {
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+            serif: ["'Newsreader'", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-warm-bg text-warm-dark font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Header Fixo -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-warm-bg/95 backdrop-blur-md border-b border-warm-border h-16">
+    <div class="max-w-6xl mx-auto h-full px-6 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xs shadow-xs">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-base tracking-tight text-warm-dark">iTicket <span class="text-primary font-serif italic font-normal text-sm">Help</span></span>
+        </a>
+        <nav class="hidden sm:flex items-center gap-5 text-xs font-semibold text-warm-muted">
+          <a href="index.html" class="hover:text-warm-dark transition-colors">Início</a>
+          <a href="faq.html" class="hover:text-warm-dark transition-colors">Base de Conhecimento</a>
+          <a href="meus-chamados.html" class="hover:text-warm-dark transition-colors">Meus Chamados</a>
+        </nav>
+      </div>
+      <a href="novo-ticket.html" class="inline-flex items-center gap-1.5 bg-dark-pill hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-full transition-all">
+        <span>Abrir Chamado</span>
+        <span class="text-primary font-bold">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow pt-24 pb-16 px-6 max-w-4xl mx-auto w-full">
+    <div class="bg-warm-card border border-warm-border rounded-3xl p-8 sm:p-12 shadow-xs space-y-6">
+      <div class="border-b border-warm-border pb-6">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary">Informações Legais</span>
+        <h1 class="text-3xl font-extrabold text-warm-dark tracking-tight mt-1">Termos de Uso</h1>
+        <p class="text-xs text-warm-muted mt-1.5">Última atualização: Novembro de 2026 • iTicket Tecnologia LTDA • Belo Horizonte, MG</p>
+      </div>
+
+      <div class="space-y-6 text-xs sm:text-sm text-warm-muted leading-relaxed">
+        <section class="space-y-2">
+          <h2 class="text-sm font-bold text-warm-dark uppercase tracking-wide">1. Finalidade da Central de Ajuda</h2>
+          <p>O portal Helpdesk iTicket destina-se a fornecer manuais operacionais, documentação técnica dos módulos de autoatendimento, PDV, KDS e canal oficial para abertura e acompanhamento de tickets de suporte.</p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-sm font-bold text-warm-dark uppercase tracking-wide">2. Responsabilidade do Usuário</h2>
+          <p>O cliente é responsável pela veracidade dos dados cadastrados ao submeter tickets e pela confidencialidade das credenciais de acesso administrativas e de operadores de caixa.</p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-sm font-bold text-warm-dark uppercase tracking-wide">3. Níveis de Atendimento (SLA)</h2>
+          <p>Chamados categorizados com impacto crítico (parada total de faturamento ou cozinha) recebem triagem prioritária da equipe de plantão.</p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-sm font-bold text-warm-dark uppercase tracking-wide">4. Contato Oficial</h2>
+          <p>Para dúvidas sobre estes termos ou suporte contratual, entre em contato através de <strong class="text-warm-dark font-medium">suporte@iticket.live</strong> ou pelo telefone de plantão <strong class="text-warm-dark font-medium">+55 (31) 97514-9565</strong>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full bg-[#faf7f2] border-t border-warm-border pt-10 pb-8 px-6 text-warm-muted text-xs">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
+      <div class="flex gap-4">
+        <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
+        <a href="privacidade.html" class="hover:text-primary transition-colors">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
