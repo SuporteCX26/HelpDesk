@@ -3,19 +3,57 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title id="page-title">Artigo | iTicket • Casa cheia. Operação leve.</title>
+  <meta name="theme-color" content="#fff5e9"/>
+  <title id="page-title">Artigo | iTicket • Cardápio Vivo & Operação Leve</title>
   
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   
   <style>
     @layer base { html, body { margin: 0; padding: 0; } }
     ::-webkit-scrollbar { display: none; }
     html { scroll-behavior: smooth; }
-    body {
-      letter-spacing: 0.015em;
+    ::selection { background-color: rgba(231, 35, 97, 0.2); color: #191917; }
+    
+    @keyframes radarPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.92); }
+    }
+    .radar-pulse {
+      animation: radarPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .ticket-stub {
+      position: relative;
+    }
+    .ticket-stub-notch-l, .ticket-stub-notch-r {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #fff5e9;
+      pointer-events: none;
+      z-index: 20;
+      box-shadow: inset 0 0 0 1px #ede4d8;
+    }
+    .ticket-stub-notch-l { left: -11px; }
+    .ticket-stub-notch-r { right: -11px; }
+
+    .stamp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border: 1.5px dashed currentColor;
+      padding: 2px 8px;
+      border-radius: 6px;
+      transform: rotate(-1deg);
     }
   </style>
 
@@ -26,32 +64,36 @@
       theme: {
         extend: {
           colors: {
-            primary: "#d61d57",
-            "primary-hover": "#b80047",
-            "primary-dark": "#9b003b",
-            "primary-light": "#fff0f3",
-            "primary-fixed": "#ffe4e8",
-            "primary-border": "#f8c5cf",
-            "warm-bg": "#fcf9f5",
-            "warm-surface": "#faf7f2",
+            primary: "#FF165D",
+            "primary-hover": "#e00c4f",
+            "primary-dark": "#b80047",
+            "primary-light": "#fff0f4",
+            "primary-fixed": "#ffe4ea",
+            "primary-border": "#ffc2d1",
+            secondary: "#EB7739",
+            "secondary-hover": "#d96528",
+            "secondary-light": "#fff3ec",
+            "secondary-fixed": "#ffdfcc",
+            "warm-bg": "#fff5e9",
+            "warm-surface": "#faf0e3",
+            "warm-surface-high": "#f4e7d5",
             "warm-card": "#ffffff",
-            "warm-border": "#eae6df",
-            "warm-border-strong": "#ddd7ce",
-            "warm-muted": "#756f68",
-            "warm-dark": "#1e1b18",
-            "dark-pill": "#191516",
-            surface: "#fcf9f5",
-            "surface-container": "#f4efe9",
+            "warm-border": "#ede4d8",
+            "warm-border-strong": "#ddcfbe",
+            "warm-muted": "#69645e",
+            "warm-dark": "#191917",
+            "dark-pill": "#0B0B0D",
+            surface: "#fff5e9",
+            "surface-container": "#faf0e3",
             "surface-container-low": "#faf7f2",
             "surface-container-lowest": "#ffffff",
-            "surface-container-high": "#eae6df",
-            "on-surface": "#1e1b18",
-            "on-surface-variant": "#6e6862",
-            secondary: "#d61d57",
+            "surface-container-high": "#ede4d8",
+            "on-surface": "#191917",
+            "on-surface-variant": "#69645e",
             tertiary: "#16803c"
           },
           fontFamily: {
-            sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+            sans: ["'Inter'", "system-ui", "-apple-system", "sans-serif"],
             serif: ["'Newsreader'", "Georgia", "serif"]
           }
         }
@@ -59,93 +101,107 @@
     };
   </script>
 </head>
-<body class="bg-warm-bg font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-[#ffe4e8] selection:text-[#b80047]">
+<body class="bg-warm-bg font-sans text-warm-dark antialiased min-h-screen flex flex-col">
 
-  <!-- Header Fixo Alinhado à Nova Marca -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[#fcf9f5]/92 backdrop-blur-xl border-b border-warm-border shadow-[0_1px_8px_rgba(30,27,24,0.03)]">
+  <!-- Header Fixo Estilo app.iticket.live -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#fff5e9]/90 backdrop-blur-xl border-b border-warm-border shadow-[0_1px_8px_rgba(25,25,23,0.03)]">
     <div class="h-16 px-4 md:px-8 flex items-center justify-between">
       <div class="flex items-center gap-6 md:gap-8">
         <a href="index.html" class="flex items-center gap-2.5 group">
           <!-- Símbolo Oficial iTicket -->
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#d61d57] to-[#b80047] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+          <div class="w-9 h-9 rounded-xl bg-[#0B0B0D] flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
+            <svg viewBox="0 0 208 208" class="w-full h-full" fill="none">
+              <defs>
+                <linearGradient id="iticketLogoGrad" x1="39.5" y1="89.8" x2="244.2" y2="57.3" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF165D" />
+                  <stop offset="1" stop-color="#EB7739" />
+                </linearGradient>
+              </defs>
+              <path d="M2.91223 4.69864C14.7913 -9.95485 59.5724 13.3051 102.869 56.6404C146.165 99.9756 171.701 146.974 159.832 161.618C149.916 173.839 117.122 159.664 81.3572 129.468C45.7102 159.488 13.072 173.546 3.2053 161.354C-6.23155 149.71 7.93349 117.628 35.9021 83.2023C7.73811 48.6298 -6.55393 16.3824 2.91223 4.69864ZM93.588 26.9817C124.526 3.47754 151.362 -6.46733 160.154 4.38602C168.331 14.4676 158.796 39.8768 137.939 68.8614C134.032 60.8704 127.135 51.8829 117.884 43.5206C110.631 36.8576 102.446 31.2862 93.588 26.9817Z" fill="url(#iticketLogoGrad)"/>
             </svg>
           </div>
           <div class="flex flex-col leading-tight">
             <div class="flex items-center gap-1.5">
               <span class="font-extrabold text-[19px] tracking-tight text-warm-dark">iTicket</span>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-primary-fixed text-[#b80047] tracking-wider uppercase">Ajuda</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ffe4ea] text-[#FF165D] tracking-wider uppercase">Ajuda</span>
             </div>
-            <span class="hidden sm:inline-block text-[10px] text-warm-muted font-medium">Feita para quem vive de servir bem</span>
+            <span class="hidden sm:inline-block text-[10px] text-warm-muted font-medium">Cardápio Vivo &amp; Operação Inteligente</span>
           </div>
         </a>
-        <nav class="hidden md:flex items-center gap-6">
-          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="index.html">Início</a>
-          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="faq.html">Módulos</a>
-          <a class="text-sm font-medium text-warm-muted hover:text-warm-dark transition-colors" href="meus-chamados.html">Meus Chamados</a>
+        <nav class="hidden md:flex items-center gap-2">
+          <a class="text-xs font-medium text-warm-muted hover:text-warm-dark hover:bg-white/50 px-3 py-1.5 rounded-full transition-all" href="index.html">Início</a>
+          <a class="text-xs font-medium text-warm-muted hover:text-warm-dark hover:bg-white/50 px-3 py-1.5 rounded-full transition-all" href="faq.html">Módulos</a>
+          <a class="text-xs font-medium text-warm-muted hover:text-warm-dark hover:bg-white/50 px-3 py-1.5 rounded-full transition-all" href="meus-chamados.html">Meus Chamados</a>
         </nav>
       </div>
 
       <div class="flex items-center gap-3">
-        <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-surface border border-warm-border text-xs font-semibold text-tertiary">
-          <span class="w-2 h-2 rounded-full bg-tertiary inline-block animate-pulse"></span>
-          <span>Sistemas 100% Operacionais</span>
+        <!-- Radar iTicket / Status -->
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-warm-border text-xs font-semibold text-warm-dark shadow-2xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-tertiary radar-pulse inline-block"></span>
+          <span class="text-[11px] font-bold text-warm-muted uppercase tracking-wider">Radar CX</span>
+          <span class="text-warm-dark font-medium">• 100% Operacional</span>
         </div>
+
+        <!-- Acesso Rápido ao App iTicket -->
+        <a href="https://app.iticket.live" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-warm-dark border border-warm-border hover:border-warm-border-strong transition-all shadow-2xs">
+          <span>Abrir App</span>
+          <span class="text-[#FF165D] font-bold">↗</span>
+        </a>
         
         <!-- Botão Ação Direta Estilo Pílula Escura -->
         <a href="novo-ticket.html" class="inline-flex items-center gap-1.5 bg-dark-pill hover:bg-black text-white text-xs font-semibold px-4 py-2 rounded-full transition-all shadow-xs hover:shadow group">
           <span>Abrir Chamado</span>
-          <span class="text-[#d61d57] font-bold text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          <span class="text-[#FF165D] font-bold text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
         </a>
       </div>
     </div>
   </header>
 
   <!-- Sidebar Lateral -->
-  <aside class="fixed left-0 top-16 bottom-0 w-72 bg-[#faf7f2] border-r border-warm-border z-40 flex flex-col justify-between overflow-y-auto">
+  <aside class="fixed left-0 top-16 bottom-0 w-72 bg-warm-surface border-r border-warm-border z-40 flex flex-col justify-between overflow-y-auto">
     <div class="p-5">
-      <div class="text-[11px] font-extrabold text-warm-muted uppercase tracking-wider mb-3 px-2 flex items-center gap-1.5">
-        <span class="text-primary text-xs">✳</span> Manuais Operacionais
+      <div class="text-[11px] font-bold text-warm-muted uppercase tracking-wider mb-3 px-2 flex items-center gap-1.5">
+        <span class="text-[#FF165D] text-xs">✳</span> Manuais Operacionais
       </div>
       <nav class="space-y-1">
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=configuracoes">
-          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">store</span>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-white hover:text-warm-dark hover:border hover:border-warm-border text-xs font-medium transition-all group" href="categoria.html?id=configuracoes">
+          <span class="material-symbols-outlined text-[19px] text-warm-muted group-hover:text-[#FF165D] transition-colors">store</span>
           <span class="flex-1">Configurações da Loja</span>
-          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+          <span class="text-[#FF165D] opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
         </a>
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=produtos">
-          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">restaurant_menu</span>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-white hover:text-warm-dark hover:border hover:border-warm-border text-xs font-medium transition-all group" href="categoria.html?id=produtos">
+          <span class="material-symbols-outlined text-[19px] text-warm-muted group-hover:text-secondary transition-colors">restaurant_menu</span>
           <span class="flex-1">Produtos &amp; Cardápio</span>
-          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+          <span class="text-secondary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
         </a>
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=financeiro">
-          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">payments</span>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-white hover:text-warm-dark hover:border hover:border-warm-border text-xs font-medium transition-all group" href="categoria.html?id=financeiro">
+          <span class="material-symbols-outlined text-[19px] text-warm-muted group-hover:text-tertiary transition-colors">payments</span>
           <span class="flex-1">Financeiro &amp; Repasses</span>
-          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+          <span class="text-tertiary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
         </a>
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=relatorios">
-          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">analytics</span>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-white hover:text-warm-dark hover:border hover:border-warm-border text-xs font-medium transition-all group" href="categoria.html?id=relatorios">
+          <span class="material-symbols-outlined text-[19px] text-warm-muted group-hover:text-blue-600 transition-colors">analytics</span>
           <span class="flex-1">Relatórios de Vendas</span>
-          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+          <span class="text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
         </a>
-        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-warm-card hover:text-warm-dark hover:border hover:border-warm-border text-sm font-medium transition-all group" href="categoria.html?id=kds">
-          <span class="material-symbols-outlined text-[20px] text-warm-muted group-hover:text-primary transition-colors">soup_kitchen</span>
-          <span class="flex-1">Operação e Cozinha</span>
-          <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
+        <a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-warm-muted hover:bg-white hover:text-warm-dark hover:border hover:border-warm-border text-xs font-medium transition-all group" href="categoria.html?id=kds">
+          <span class="material-symbols-outlined text-[19px] text-warm-muted group-hover:text-[#FF165D] transition-colors">soup_kitchen</span>
+          <span class="flex-1">Operação e Cozinha (KDS)</span>
+          <span class="text-[#FF165D] opacity-0 group-hover:opacity-100 transition-opacity text-xs font-bold">↗</span>
         </a>
       </nav>
     </div>
 
     <!-- Bloco de Atendimento Humanizado -->
     <div class="p-5 border-t border-warm-border">
-      <div class="bg-warm-card p-4 rounded-2xl border border-warm-border shadow-xs">
-        <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1 flex items-center gap-1.5">
+      <div class="bg-white p-4 rounded-2xl border border-warm-border shadow-2xs relative overflow-hidden">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#FF165D] to-[#EB7739] mb-1 flex items-center gap-1.5">
           <span>✳</span> Atendimento Direto
         </div>
-        <div class="text-sm font-bold text-warm-dark mb-1">Precisa de apoio na sua operação?</div>
-        <p class="text-xs text-warm-muted mb-3 leading-relaxed">Nossos analistas estão prontos para apoiar o seu negócio.</p>
-        <a href="novo-ticket.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover transition-colors">
+        <div class="text-xs font-bold text-warm-dark mb-1">Precisa de apoio na sua operação?</div>
+        <p class="text-[11px] text-warm-muted mb-3 leading-relaxed">Nossa equipe de suporte CX está conectada em tempo real.</p>
+        <a href="novo-ticket.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF165D] hover:text-primary-hover transition-colors">
           <span>Falar com suporte</span>
           <span class="text-sm">↗</span>
         </a>
@@ -158,29 +214,32 @@
     <main class="flex-1 pt-16 px-6 lg:px-12 bg-warm-bg">
       <div class="max-w-4xl mx-auto py-8 space-y-6">
         
-        <!-- Breadcrumbs -->
-        <nav class="flex items-center gap-2 text-xs font-semibold text-warm-muted">
-          <a href="index.html" class="hover:text-primary transition-colors">Início</a>
-          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-          <a id="article-category-breadcrumb" href="#" class="text-primary font-bold hover:underline">Carregando...</a>
-          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-          <span class="text-warm-dark font-medium">Guia Operacional</span>
+        <!-- Breadcrumbs Estilo Pass -->
+        <nav class="flex items-center gap-2 text-xs font-mono font-bold text-warm-muted">
+          <a href="index.html" class="hover:text-[#FF165D] transition-colors">BILHETERIA</a>
+          <span class="text-warm-muted">/</span>
+          <a id="article-category-breadcrumb" href="#" class="text-[#FF165D] hover:underline">SETOR</a>
+          <span class="text-warm-muted">/</span>
+          <span class="text-warm-dark uppercase">MANUAL DE PALCO</span>
         </nav>
 
-        <!-- Container Principal do Artigo -->
-        <article class="bg-warm-card rounded-3xl p-6 md:p-10 shadow-[0_2px_16px_rgba(30,27,24,0.04)] space-y-8 border border-warm-border">
+        <!-- Container Principal do Artigo Estilo Ticket Stub -->
+        <article class="ticket-stub bg-white rounded-3xl p-6 md:p-10 shadow-sm space-y-8 border border-warm-border relative overflow-hidden">
+          <div class="ticket-stub-notch-l top-[130px]"></div>
+          <div class="ticket-stub-notch-r top-[130px]"></div>
           
-          <!-- Cabeçalho Editorial -->
+          <!-- Cabeçalho Editorial com Estilo de Bilheteria -->
           <header class="border-b border-warm-border pb-6 space-y-3">
-            <div class="flex items-center gap-3 font-semibold text-xs text-warm-muted flex-wrap">
-              <span id="article-badge" class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-[#b80047] font-extrabold uppercase tracking-wider text-[11px]"></span>
+            <div class="flex items-center gap-2.5 font-mono text-xs flex-wrap">
+              <span class="stamp-badge border-[#FF165D] text-[#FF165D] bg-[#ffe4ea]">★ GUIA HOMOLOGADO</span>
+              <span id="article-badge" class="px-2.5 py-0.5 rounded-full bg-warm-surface text-warm-dark font-bold uppercase tracking-wider text-[10px] border border-warm-border"></span>
               <span id="article-time" class="flex items-center gap-1 text-warm-muted">
                 <span class="material-symbols-outlined text-[15px]">schedule</span>
                 <span></span>
               </span>
               <span id="article-date" class="hidden sm:inline text-warm-muted"></span>
             </div>
-            <h1 id="article-title" class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-warm-dark tracking-tight leading-tight">
+            <h1 id="article-title" class="text-2xl md:text-3xl lg:text-4xl font-black text-warm-dark tracking-tight leading-tight">
               Carregando...
             </h1>
             <p id="article-desc" class="text-base text-warm-dark/90 leading-relaxed font-normal tracking-[0.015em]"></p>
@@ -270,76 +329,109 @@
       </div>
     </main>
 
-    <!-- Rodapé Completo com Créditos Institucionais de Belo Horizonte, MG -->
-    <footer class="w-full bg-[#faf7f2] border-t border-warm-border pt-12 pb-8 px-6 lg:px-12 text-warm-muted">
+    <!-- Rodapé Estilo app.iticket.live -->
+    <footer class="w-full bg-warm-surface border-t border-warm-border pt-10 pb-8 px-6 lg:px-12 text-warm-muted">
       <div class="max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Banner Baixar o App iTicket -->
+        <div class="mb-10 p-5 rounded-2xl bg-white border border-warm-border flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-warm-surface flex items-center justify-center text-warm-dark flex-shrink-0">
+              <span class="material-symbols-outlined text-[22px]">smartphone</span>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-warm-dark">Baixar o App iTicket • Cardápio Vivo</div>
+              <div class="text-[11px] text-warm-muted">Consulte cardápios, faça pedidos e acompanhe preparos em tempo real.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="https://apps.apple.com/app/id6499594546" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-warm-surface hover:bg-white border border-warm-border text-xs font-semibold text-warm-dark transition-all">
+              App Store ↗
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=live.iticket" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-warm-surface hover:bg-white border border-warm-border text-xs font-semibold text-warm-dark transition-all">
+              Google Play ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
           
           <!-- Coluna 1: Marca & Assinatura -->
           <div class="md:col-span-1 space-y-3">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xs">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M4 4c0-1.1.9-2 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4v-3a2 2 0 0 0 0-4V4zm9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+              <div class="w-8 h-8 rounded-lg bg-[#0B0B0D] flex items-center justify-center p-1.5 shadow-2xs">
+                <svg viewBox="0 0 208 208" class="w-full h-full" fill="none">
+                  <path d="M2.91223 4.69864C14.7913 -9.95485 59.5724 13.3051 102.869 56.6404C146.165 99.9756 171.701 146.974 159.832 161.618C149.916 173.839 117.122 159.664 81.3572 129.468C45.7102 159.488 13.072 173.546 3.2053 161.354C-6.23155 149.71 7.93349 117.628 35.9021 83.2023C7.73811 48.6298 -6.55393 16.3824 2.91223 4.69864ZM93.588 26.9817C124.526 3.47754 151.362 -6.46733 160.154 4.38602C168.331 14.4676 158.796 39.8768 137.939 68.8614C134.032 60.8704 127.135 51.8829 117.884 43.5206C110.631 36.8576 102.446 31.2862 93.588 26.9817Z" fill="url(#iticketLogoGrad)"/>
                 </svg>
               </div>
-              <span class="font-extrabold text-lg tracking-tight text-warm-dark">iTicket</span>
+              <span class="font-extrabold text-base tracking-tight text-warm-dark">iTicket</span>
             </div>
             <p class="text-xs text-warm-muted leading-relaxed">
-              Tecnologia e operação inteligente para quem vive de hospitalidade, bares, restaurantes e eventos.
+              O Cardápio Vivo para Food-Service. Tecnologia e hospitalidade para bares, restaurantes e eventos.
             </p>
           </div>
 
           <!-- Coluna 2: Módulos -->
           <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
               <span>✳</span> Módulos
             </div>
             <ul class="space-y-1.5 text-xs">
-              <li><a href="categoria.html?id=configuracoes" class="hover:text-primary transition-colors">Configurações da Loja ↗</a></li>
-              <li><a href="categoria.html?id=produtos" class="hover:text-primary transition-colors">Produtos &amp; Cardápio ↗</a></li>
-              <li><a href="categoria.html?id=financeiro" class="hover:text-primary transition-colors">Financeiro &amp; Repasses ↗</a></li>
-              <li><a href="categoria.html?id=relatorios" class="hover:text-primary transition-colors">Relatórios de Vendas ↗</a></li>
-              <li><a href="categoria.html?id=kds" class="hover:text-primary transition-colors">Operação e Cozinha ↗</a></li>
+              <li><a href="categoria.html?id=configuracoes" class="hover:text-[#FF165D] transition-colors">Configurações da Loja ↗</a></li>
+              <li><a href="categoria.html?id=produtos" class="hover:text-secondary transition-colors">Produtos &amp; Cardápio ↗</a></li>
+              <li><a href="categoria.html?id=financeiro" class="hover:text-tertiary transition-colors">Financeiro &amp; Repasses ↗</a></li>
+              <li><a href="categoria.html?id=relatorios" class="hover:text-blue-600 transition-colors">Relatórios de Vendas ↗</a></li>
+              <li><a href="categoria.html?id=kds" class="hover:text-[#FF165D] transition-colors">Operação e Cozinha ↗</a></li>
             </ul>
           </div>
 
           <!-- Coluna 3: Suporte & Atendimento -->
           <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
-              <span>✳</span> Suporte Técnico
+            <div class="text-[11px] font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+              <span>✳</span> Atendimento CX
             </div>
             <ul class="space-y-1.5 text-xs">
-              <li><a href="novo-ticket.html" class="hover:text-primary transition-colors font-semibold text-warm-dark">Abrir Chamado Técnico ↗</a></li>
-              <li><a href="meus-chamados.html" class="hover:text-primary transition-colors">Consultar Chamados ↗</a></li>
+              <li><a href="novo-ticket.html" class="hover:text-[#FF165D] transition-colors font-semibold text-warm-dark">Abrir Chamado Operacional ↗</a></li>
+              <li><a href="meus-chamados.html" class="hover:text-[#FF165D] transition-colors">Consultar Meus Chamados ↗</a></li>
               <li class="pt-1 text-warm-muted">Plantão de atendimento:</li>
               <li class="font-medium text-warm-dark">suporte@iticket.live</li>
               <li class="font-medium text-warm-dark">+55 (31) 97514-9565</li>
             </ul>
           </div>
 
-          <!-- Coluna 4: Institucional & Belo Horizonte -->
+          <!-- Coluna 4: Institucional & Redes Sociais -->
           <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-warm-dark mb-3 flex items-center gap-1">
               <span>✳</span> Institucional
             </div>
             <div class="text-xs space-y-1 text-warm-muted">
               <p class="font-bold text-warm-dark">iTicket Tecnologia LTDA</p>
-              <p>Rua Professora Bartira Mourão, 386</p>
-              <p>Bairro Buritis • CEP 30492-025</p>
-              <p class="font-semibold text-warm-dark">Belo Horizonte, MG</p>
-              <p class="pt-2 text-[11px] text-warm-muted/80">Feito com cuidado e hospitalidade em Minas Gerais.</p>
+              <p>Buritis • Belo Horizonte, MG</p>
+              
+              <!-- Social Icons -->
+              <div class="pt-2 flex items-center gap-2">
+                <a href="https://www.instagram.com/iticket.live/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-warm-muted hover:text-[#FF165D] border border-warm-border transition-colors shadow-2xs">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/company/iticketlive" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-warm-muted hover:text-[#FF165D] border border-warm-border transition-colors shadow-2xs">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
 
         </div>
 
         <div class="pt-6 border-t border-warm-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warm-muted">
-          <div>© 2026 iTicket Tecnologia LTDA. Todos os direitos reservados. Belo Horizonte, MG.</div>
+          <div>© 2026 iTicket Tecnologia LTDA • Belo Horizonte, MG.</div>
           <div class="flex items-center gap-4">
-            <a href="https://iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">iticket.live ↗</a>
-            <a href="termos.html" class="hover:text-primary transition-colors">Termos de Uso</a>
-            <a href="privacidade.html" class="hover:text-primary transition-colors">Privacidade</a>
+            <a href="https://app.iticket.live" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF165D] transition-colors font-semibold">app.iticket.live ↗</a>
+            <a href="termos.html" class="hover:text-[#FF165D] transition-colors">Termos de Uso</a>
+            <a href="privacidade.html" class="hover:text-[#FF165D] transition-colors">Privacidade</a>
           </div>
         </div>
       </div>
