@@ -21,19 +21,19 @@
         "numero": 1,
         "titulo": "Acesse as Configurações",
         "descricao": "Na tela inicial, clique no ícone de **Configurações** para acessar o menu de personalização e regras do seu estabelecimento.",
-        "imagem": "images/artigos/passo1-menu-configuracoes.jpg"
+        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
       },
       {
         "numero": 2,
         "titulo": "Preencha Informações Gerais, Endereço e Horários",
         "descricao": "Na aba **Informações Gerais**, preencha os dados da casa (nome e categoria) e endereço. No campo **Administração**, selecione o **Administrador Master** e insira o usuário responsável pela gerência do estabelecimento. Em seguida, defina os dias e horários de funcionamento.",
-        "imagem": "images/artigos/passo2-menu-configuracoes.jpg"
+        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
       },
       {
         "numero": 3,
         "titulo": "Envie a Foto de Perfil e Foto de Capa",
         "descricao": "Role a página até a área de imagens e envie o logotipo (**Foto de Perfil**) e o banner da casa (**Foto de Capa**). Depois, clique no botão **Salvar** no topo da tela.",
-        "imagem": "images/artigos/passo3-menu-configuracoes.jpg"
+        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
       }
     ],
     "dicaOuro": "Defina o encerramento do sistema para 15 minutos antes do fechamento do salão. Isso evita novos pedidos na cozinha e no bar no fim da noite.",
@@ -69,25 +69,25 @@
         "numero": 1,
         "titulo": "Acesse a aba de Configurações Avançadas",
         "descricao": "Na tela inicial, clique no ícone de **Configurações** e selecione a aba **Configurações Avançadas** no topo da tela.",
-        "imagem": "images/artigos/passo 1-confguracoesavançadas-1.jpg"
+        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
       },
       {
         "numero": 2,
         "titulo": "Configure o fluxo da Cozinha, Bar e Cardápio",
         "descricao": "Ative as opções de produção conforme a rotina da casa:\n\n• **Envio automático para a cozinha**: envia o pedido direto para o KDS ou impressora assim que o pagamento for aprovado.\n• **Apenas Cardápio Digital**: desativa compras e mantém o cardápio apenas para consulta.\n• **Fichas de preparo individuais**: gera uma ficha ou QR Code separado para cada item do pedido.",
-        "imagem": ""
+        "imagem": "images/artigos/configuracoes_04_pedidos_e_preparo.png"
       },
       {
         "numero": 3,
         "titulo": "Defina as formas de Pagamento Online",
         "descricao": "Escolha como os clientes podem pagar pelo celular ou totem:\n\n• **Cartão**: aceita crédito e débito online direto no app ou cardápio digital.\n• **Pix**: gera o QR Code e código Copia e Cola com confirmação automática do pedido.",
-        "imagem": ""
+        "imagem": "images/artigos/configuracoes_03_modelo_de_venda.png"
       },
       {
         "numero": 4,
         "titulo": "Ajuste os Pedidos na Mesa e Avisos ao Cliente",
         "descricao": "Configure o atendimento no salão:\n\n• **Permitir pedidos na mesa via QR Code**: permite que o cliente envie pedidos escaneando o QR Code da mesa.\n• **Avisar cliente via WhatsApp / SMS**: avisa no celular do cliente quando o pedido estiver pronto para retirada.\n• **Comprovante de ficha validada**: imprime uma via quando a ficha for validada na entrega.\n\nPara aplicar as mudanças, clique no botão **Salvar** no topo da tela.",
-        "imagem": ""
+        "imagem": "images/artigos/configuracoes_03_modelo_de_venda.png"
       }
     ],
     "dicaOuro": "Ative o aviso por WhatsApp/SMS junto com o envio automático para a cozinha para agilizar a retirada de bebidas e pratos.",
@@ -124,19 +124,19 @@
         "numero": 1,
         "titulo": "Acesse a tela de Colaboradores",
         "descricao": "No menu lateral, clique em **Colaboradores**. Na tela inicial, você acompanha a lista completa da equipe e pode filtrar por Nome, Tipo, Função e Status. Para incluir um novo membro, clique no botão rosa **+ Cadastrar** no canto superior direito.",
-        "imagem": "/images/artigos/passo 1-colaboradres.jpg"
+        "imagem": "images/artigos/passo_1_acesse_colaboradores.png"
       },
       {
         "numero": 2,
         "titulo": "Preencha os dados e defina o vínculo",
         "descricao": "Informe o **Nome**, **E-mail**, **CPF**, **Celular** e crie uma **Senha** de acesso para o operador. Logo abaixo, selecione se o colaborador é **Fixo** ou **Freelancer** — essa separação facilita o controle de escalas e fechamento de pagamentos.",
-        "imagem": "/images/artigos/passo2-colaborador.jpg"
+        "imagem": "images/artigos/passo_2_preencha_dados_e_vinculo.png"
       },
       {
         "numero": 3,
         "titulo": "Defina a Função e salve",
         "descricao": "No campo **Função**, selecione o perfil de acesso correspondente à rotina do operador (**Bar**, **Cozinha**, **Caixa**, **Administrador** ou **Contabilidade**). Para finalizar o cadastro, clique no botão rosa **Salvar**.",
-        "imagem": "/images/artigos/passo3-colaborador.jpg"
+        "imagem": "images/artigos/passo_3_defina_funcao_e_salve.png"
       }
     ],
     "dicaOuro": "Definir o tipo de vínculo (Fixo ou Freelancer) agiliza a conferência de diárias e relatórios de comissões nos dias de evento.",
@@ -171,13 +171,13 @@
         "numero": 1,
         "titulo": "Acesse a lista e filtre o colaborador desejado",
         "descricao": "No menu lateral, clique em **Colaboradores**. No topo da tela, utilize os filtros de busca rápida por **Nome do Colaborador**, **Tipo** (Fixo/Freelancer) ou **Função** (Bar, Caixa, Cozinha, etc.) para encontrar o operador na lista. Na coluna **Ação**, utilize os ícones para editar os dados ou excluir o colaborador.",
-        "imagem": "/images/artigos/passo 1 filtros-gerenciarcolaborador.jpg"
+        "imagem": "images/artigos/passo_1_acesse_colaboradores.png"
       },
       {
         "numero": 2,
         "titulo": "Edite os dados, atualize a função e salve",
         "descricao": "Ao clicar no ícone de edição, altere os dados necessários como **Nome**, **Celular**, **Função** ou vínculo contratual. Após realizar os ajustes, clique no botão rosa **Salvar** para aplicar as mudanças imediatamente nos acessos do sistema.",
-        "imagem": "/images/artigos/passo 2-gerenciarcolaborador.jpg"
+        "imagem": "images/artigos/passo_2_preencha_dados_e_vinculo.png"
       }
     ],
     "dicaOuro": "Utilize a busca rápida por Função antes do início do turno para conferir se todos os caixas e bartenders escalados para a noite estão com os acessos ativos.",
@@ -212,13 +212,13 @@
         "numero": 1,
         "titulo": "Entenda os 4 Perfis de Acesso do Sistema",
         "descricao": "Para garantir máxima segurança operacional e restringir relatórios estratégicos, o iTicket conta com perfis dedicados:\n\n• **Administrador (Gestor/Dono)**: Acesso total e irrestrito. Visualiza e edita menus críticos (Financeiro, Relatórios, Configurações, Cupons), autoriza estornos/cancelamentos e realiza o fechamento global de período do caixa.\n• **Bar**: Acesso restrito à tela inicial e ao menu **Produtos > Estoque** em modo de visualização. Não altera preços nem edita colaboradores. Ideal para o chefe de bar acompanhar a disponibilidade de insumos.\n• **Cozinha (KDS)**: Acesso exclusivo à tela do **KDS (Kitchen Display System)** e tela inicial. Ideal para tablets de bancada na produção, onde a equipe apenas visualiza e despacha os pedidos, sem dados financeiros.\n• **Caixa (Operador de Terminal)**: Perfil voltado para maquininhas PagBank e PDVs físicos. Permite abrir e fechar a gaveta local, lançar vendas no balcão e validar fichas ou QR Codes de consumo.",
-        "imagem": "/images/artigos/passo3-colaborador.jpg"
+        "imagem": "images/artigos/passo_3_defina_funcao_e_salve.png"
       },
       {
         "numero": 2,
         "titulo": "Selecione a Função e Salve o Acesso",
         "descricao": "No formulário do colaborador (seja no cadastro ou na edição), abra o campo **Função**, selecione o perfil planejado para a rotina dele e clique no botão rosa **Salvar**. As permissões entram em vigor no mesmo instante nos terminais.",
-        "imagem": "/images/artigos/passo3-colaborador.jpg"
+        "imagem": "images/artigos/passo_3b_funcao_selecionada_e_cadastrar.png"
       }
     ],
     "dicaOuro": "Nunca compartilhe o login de Administrador com operadores de pista. Para atendentes de caixa e bartenders, utilize sempre os perfis Caixa e Bar com senhas individuais.",
@@ -538,32 +538,32 @@
       {
         "numero": 1,
         "titulo": "Acessando a tela de Transações",
-        "descricao": "No menu lateral esquerdo do Dashboard, abra a seção **Financeiro** e clique em **Transações**. Aqui você acompanha em tempo real cada pedido realizado, rastreia as entradas do salão e gerencia todo o faturamento da casa.",
-        "imagem": "images/artigos/financeiro-transaçoes.jpg"
+        "descricao": "No menu lateral, sob **Gerencial & Analítico**, acesse a seção **Financeiro** e clique em **Transações**. Aqui você acompanha em tempo real cada pedido realizado, rastreia as entradas do salão e gerencia todo o faturamento da casa.",
+        "imagem": "images/artigos/transacoes_passo_1_acessando_tela.png"
       },
       {
         "numero": 2,
         "titulo": "Área de Buscas e Filtros (Período, Pedido, Cliente e Origem)",
         "descricao": "Utilize a área de buscas e filtros no topo da tela para encontrar vendas específicas com rapidez:\n\n• **Filtro de Data (Período)**: Defina o intervalo exato de busca (data inicial e final). Por padrão o painel exibe o dia atual, mas você pode selecionar dias anteriores, finais de semana ou o mês completo para conciliação.\n• **Número do Pedido ou Nome do Cliente**: Localize uma transação diretamente digitando o código da compra ou o nome da pessoa.\n• **Filtro de Origem**: Separe as vendas pelo canal de entrada na sua operação — filtre pelo **iTicket App** (online), pelas maquininhas do **iTicket Bar** (físico) ou por **Venda Manual**.",
-        "imagem": "images/artigos/Área de Buscas e Filtros.jpg"
+        "imagem": "images/artigos/transacoes_passo_2_filtros_e_origem.png"
       },
       {
         "numero": 3,
         "titulo": "Formas de Pagamento e Status da compra",
         "descricao": "Sabemos que fechar o caixa no fim da noite exige precisão e agilidade. Para te ajudar a bater os valores exatos e conferir rapidamente quanto entrou de cartão, Pix ou espécie, o filtro de **Forma de Pagamento** é o seu melhor amigo!\n\n• **Formas de Pagamento**: Filtre por Crédito, Débito, Pix ou Dinheiro para cruzar os totais por método com os comprovantes físicos e fechamentos de lote.\n• **Status da Compra**: Monitore em tempo real o que foi **Aprovado** e o que foi **Cancelado** durante a operação, auditando estornos e pedidos descontinuados com clareza.",
-        "imagem": "images/artigos/Formas de Pagamento e Status da compra.jpg"
+        "imagem": "images/artigos/transacoes_passo_3_forma_pagamento.png"
       },
       {
         "numero": 4,
         "titulo": "Detalhes da Venda",
         "descricao": "Clique no botão azul **Detalhes**, na última coluna à direita da venda, para abrir o extrato completo do pedido.\n\nVocê verá os dados do cliente, itens consumidos, forma de pagamento, NSU e o horário exato da cobrança — ideal para tirar dúvidas no balcão ou conferir estornos.",
-        "imagem": "images/artigos/Detalhes-transação.jpg"
+        "imagem": "images/artigos/transacoes_passo_4_detalhes_da_venda.png"
       },
       {
         "numero": 5,
         "titulo": "Fechamento Contábil: Exportar XML e Planilhas",
         "descricao": "Se precisar fazer o fechamento do mês para a contabilidade ou conferir o caixa do turno, utilize os botões no canto superior direito:\n\n• **Exportar XML**: Baixe em massa os arquivos das notas fiscais emitidas no período.\n• **Exportar (Planilha)**: Gere uma planilha completa (Excel ou Google Sheets) contendo todas as vendas filtradas para conciliação contábil detalhada.",
-        "imagem": "images/artigos/financeiro-exportar.jpg"
+        "imagem": "images/artigos/transacoes_passo_5_exportar_relatorio.png"
       }
     ],
     "dicaOuro": "Confie no Filtro de Data e Origem! Na correria, é comum acharmos que uma venda \"sumiu\" do sistema. Antes de se preocupar, verifique sempre o filtro de Data (no canto direito dos filtros) para garantir que você está olhando para o período correto. Além disso, usar o filtro de Origem é a maneira mais prática de separar o que foi vendido no balcão físico do que entrou online, evitando qualquer gargalo na hora de fechar as contas.",
@@ -819,13 +819,13 @@
         "numero": 1,
         "titulo": "Localizando a Venda na tela de Transações",
         "descricao": "No menu esquerdo do sistema, acesse a aba **Financeiro > Transações**.\n\n• Utilize a barra de buscas ou os filtros no topo da tela para encontrar o pedido exato que precisa ser desfeito.\n• Clique no botão azul **Detalhes**, localizado na última coluna da direita.",
-        "imagem": "images/artigos/Área de Buscas e Filtros.jpg"
+        "imagem": "images/artigos/transacoes_passo_2_filtros_e_origem.png"
       },
       {
         "numero": 2,
         "titulo": "Clicando no botão vermelho \"Estornar\"",
         "descricao": "Na janela com o resumo da compra (**Detalhes da Compra**), vá até a tabela inferior onde estão os dados do pagamento efetuado:\n\n• Localize a linha do valor pago e clique no botão vermelho **Estornar**, posicionado na coluna Ações.",
-        "imagem": "images/artigos/estornarvenda.jpg"
+        "imagem": "images/artigos/transacoes_passo_4_detalhes_da_venda.png"
       },
       {
         "numero": 3,
@@ -1730,12 +1730,12 @@
         "numero": 2,
         "titulo": "Escrevendo o texto da Notificação",
         "descricao": "No campo **Mensagem**, digite o texto curto e chamativo que aparecerá diretamente na tela do celular do cliente. Seja objetivo para garantir que a notificação prenda a atenção logo nas primeiras palavras.\n\n• **Exemplo Prático:** *\"SAUDADES DO QUE AINDA NÃO VIVEMOS. VEM APROVEITAR A SEMANA DO 3 POR 5.\"*\n• **Boas Práticas de Texto:** Aposte em mensagens diretas, com chamadas para ação claras (CTA) e benefícios evidentes para incentivar a visita imediata.",
-      "imagem": {
+        "imagem": {
           "src": "images/artigos/msgdivulg.jpg",
           "titulo": "Painel de Divulgação e Envio de Notificação Push",
           "legenda": "No menu lateral clique em Divulgação e selecione pelo menos um dos filtros de segmentação no topo da tela."
         }
-        },
+      },
       {
         "numero": 3,
         "titulo": "Disparando a campanha de Notificação Push",
