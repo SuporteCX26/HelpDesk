@@ -59,50 +59,49 @@
     "categoriaId": "configuracoes",
     "icone": "tune",
     "corIconeBg": "bg-amber-50 text-amber-600 border border-amber-200/70",
-    "tempoLeitura": "3 min de leitura",
-    "atualizadoEm": "Setembro, 2026",
-    "descricao": "Configure as regras de atendimento, fluxo de produção da cozinha/bar e as formas de pagamento aceitas pela sua casa.",
-    "prerequisitos": [
-      "Acesso de Administrador no painel da iTicket.",
-      "Definição do fluxo de pedidos e formas de pagamento aceitas."
-    ],
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "videoUrl": "",
+    "gifUrl": "images/artigos/configuracoes_avancadas.gif",
+    "descricao": "Defina o comportamento do Cardápio Digital, as regras de envio de pedidos para a cozinha/bar e as formas de pagamento online aceitas. Essas regras automatizam a produção de ponta a ponta e evitam gargalos no atendimento.",
+    "prerequisitos": [],
     "passos": [
       {
         "numero": 1,
-        "titulo": "Acesse a aba de Configurações Avançadas",
-        "descricao": "Na tela inicial, clique no ícone de **Configurações** e selecione a aba **Configurações Avançadas** no topo da tela.",
-        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
+        "titulo": "Acesse as Configurações no Menu Lateral",
+        "descricao": "No painel do iTicket, acesse as **Configurações** da sua casa. No menu lateral esquerdo, você encontrará as abas dedicadas para **Cardápio digital** e **Pedidos e preparo**."
       },
       {
         "numero": 2,
-        "titulo": "Configure o fluxo da Cozinha, Bar e Cardápio",
-        "descricao": "Ative as opções de produção conforme a rotina da casa:\n\n• **Envio automático para a cozinha**: envia o pedido direto para o KDS ou impressora assim que o pagamento for aprovado.\n• **Apenas Cardápio Digital**: desativa compras e mantém o cardápio apenas para consulta.\n• **Fichas de preparo individuais**: gera uma ficha ou QR Code separado para cada item do pedido.",
-        "imagem": "images/artigos/configuracoes_04_pedidos_e_preparo.png"
+        "titulo": "Configure as Regras do Cardápio Digital e Pagamentos",
+        "descricao": "Na aba **Cardápio digital**, defina o comportamento de venda da plataforma:\n\n• **Apenas Cardápio Digital:** Ative caso queira usar o link apenas para visualização/consulta de itens na mesa, sem fechamento de compras online pelo celular do cliente.\n• **Formas de Pagamento:** Ative as chaves de **Cartão de crédito e débito** e **Pix** para receber pagamentos digitais instantâneos."
       },
       {
         "numero": 3,
-        "titulo": "Defina as formas de Pagamento Online",
-        "descricao": "Escolha como os clientes podem pagar pelo celular ou totem:\n\n• **Cartão**: aceita crédito e débito online direto no app ou cardápio digital.\n• **Pix**: gera o QR Code e código Copia e Cola com confirmação automática do pedido.",
-        "imagem": "images/artigos/configuracoes_03_modelo_de_venda.png"
+        "titulo": "Ajuste o Fluxo de Preparo e Notificações (Cozinha e Bar)",
+        "descricao": "Na aba **Pedidos e preparo**, automatize a produção dos pedidos:\n\n• **Envio Automático para as Filas:** Envia o pedido diretamente para os monitores da cozinha (KDS) ou impressoras assim que o pagamento for confirmado.\n• **Fichas de Preparo Individuais:** Gera fichas separadas por item para balcões de alta rotatividade.\n• **Aviso via WhatsApp / SMS:** Notifica o cliente no celular assim que a cozinha marcar o pedido como pronto para retirada.\n\n💡 **Dica de Operação:** A combinação de **Envio Automático** com **Aviso via WhatsApp/SMS** reduz até 70% das filas de balcão, permitindo que os clientes aguardem na mesa ou pista com tranquilidade."
       },
       {
         "numero": 4,
-        "titulo": "Ajuste os Pedidos na Mesa e Avisos ao Cliente",
-        "descricao": "Configure o atendimento no salão:\n\n• **Permitir pedidos na mesa via QR Code**: permite que o cliente envie pedidos escaneando o QR Code da mesa.\n• **Avisar cliente via WhatsApp / SMS**: avisa no celular do cliente quando o pedido estiver pronto para retirada.\n• **Comprovante de ficha validada**: imprime uma via quando a ficha for validada na entrega.\n\nPara aplicar as mudanças, clique no botão **Salvar** no topo da tela.",
-        "imagem": "images/artigos/configuracoes_03_modelo_de_venda.png"
+        "titulo": "Salve as Regras de Operação",
+        "descricao": "Ao alterar qualquer chave ou regra, a barra preta flutuante **Alterações não salvas** será exibida no canto inferior direito.\n\nClique no botão rosa **Salvar**. As novas regras de fluxo passam a valer imediatamente para todo o sistema."
       }
     ],
-    "dicaOuro": "Ative o aviso por WhatsApp/SMS junto com o envio automático para a cozinha para agilizar a retirada de bebidas e pratos.",
+    "dicaOuro": "",
     "alerta": "",
-    "fechamento": "",
+    "fechamento": "Pronto! Regras operacionais salvas. O próximo passo recomendado é cadastrar a sua [Equipe de Colaboradores](artigo.html?id=cadastro-colaboradores) ou organizar seus [Terminais e Impressoras](artigo.html?id=terminais-impressoras).",
     "relacionados": [
       {
         "id": "configuracoes-identidade",
         "titulo": "Informações Gerais e Identidade Visual"
       },
       {
-        "id": "notificacoes-push",
-        "titulo": "Como enviar Notificações Push para clientes"
+        "id": "cadastro-colaboradores",
+        "titulo": "Como Cadastrar Colaboradores e Funções"
+      },
+      {
+        "id": "relatorios-transacoes",
+        "titulo": "Consulta de Transações e Vendas em Tempo Real"
       }
     ]
   },
