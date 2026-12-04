@@ -6,47 +6,71 @@
     "categoriaId": "configuracoes",
     "icone": "palette",
     "corIconeBg": "bg-rose-50 text-rose-600 border border-rose-200/70",
-    "tempoLeitura": "2 min de leitura",
-    "atualizadoEm": "Setembro, 2026",
+    "tempoLeitura": "3 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
     "videoUrl": "",
-    "gifUrl": "",
-    "descricao": "Cadastre os dados principais e a identidade visual do seu estabelecimento para padronizar comandas, totens e cupons de venda.",
+    "gifUrl": "images/artigos/configuracoes_iniciais.gif",
+    "descricao": "O primeiro passo para o sucesso da sua operação no ecossistema iTicket é configurar a identidade do seu estabelecimento. Aqui você define o nome oficial da casa, insere seu logotipo e foto de capa, estabelece os horários de funcionamento e cadastra o endereço operacional. Essas informações alimentam automaticamente o Cardápio Digital, totens de autoatendimento, comandas individuais e os comprovantes emitidos nas maquininhas Smart.",
     "prerequisitos": [
-      "Logotipo da marca (PNG ou JPG).",
-      "Foto de capa ou banner do estabelecimento.",
-      "Endereço completo e horários de funcionamento."
+      "Foto de Perfil / Logomarca da casa em formato quadrado (PNG ou JPG, recomendado: 512 × 512 px).",
+      "Foto de Capa / Fachada panorâmica de alta resolução (PNG ou JPG, recomendado: 1600 × 900 px).",
+      "Endereço completo da unidade com CEP válido para cálculo de rotas e emissão fiscal.",
+      "Horários oficiais de abertura e encerramento do salão e da cozinha para cada dia da semana.",
+      "Acesso com perfil de Administrador no Portal iTicket (portal.iticket.cloud)."
     ],
     "passos": [
       {
         "numero": 1,
-        "titulo": "Acesse as Configurações",
-        "descricao": "Na tela inicial, clique no ícone de **Configurações** para acessar o menu de personalização e regras do seu estabelecimento.",
-        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
+        "titulo": "Localize o Estabelecimento e Acesse as Configurações",
+        "descricao": "Na **Página Inicial** do Portal iTicket (`portal.iticket.cloud`), localize o card da sua unidade ou evento. No canto superior direito do card, clique no botão rosa **Configurações ⚙** (ou utilize o ícone de engrenagem no cabeçalho superior da plataforma). O sistema abrirá diretamente o painel de configurações na aba **Dados gerais**.",
+        "imagem": "images/artigos/configuracoes_passo1_acesso.png"
       },
       {
         "numero": 2,
-        "titulo": "Preencha Informações Gerais, Endereço e Horários",
-        "descricao": "Na aba **Informações Gerais**, preencha os dados da casa (nome e categoria) e endereço. No campo **Administração**, selecione o **Administrador Master** e insira o usuário responsável pela gerência do estabelecimento. Em seguida, defina os dias e horários de funcionamento.",
+        "titulo": "Defina os Dados Básicos e Tipo de Estabelecimento",
+        "descricao": "No primeiro bloco **DADOS DO ESTABELECIMENTO**, preencha os campos essenciais:\n\n• **Nome *:** Digite o nome oficial do seu negócio exatamente como seus clientes o conhecem (esse nome é impresso nos cupons, comandas e destacado no cardápio digital).\n• **Categoria:** Selecione a categoria principal da sua operação (ex.: *Gastronômico*, *Shows e Festas*, *Entretenimento*).\n• **Tipo de local:** Classifique o formato de atendimento do espaço (ex.: *Restaurante*, *Bar*, *Balada*, *Hamburgueria*).",
         "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
       },
       {
         "numero": 3,
-        "titulo": "Envie a Foto de Perfil e Foto de Capa",
-        "descricao": "Role a página até a área de imagens e envie o logotipo (**Foto de Perfil**) e o banner da casa (**Foto de Capa**). Depois, clique no botão **Salvar** no topo da tela.",
-        "imagem": "images/artigos/configuracoes_01_dados_gerais.png"
-      }
-    ],
-    "dicaOuro": "Defina o encerramento do sistema para 15 minutos antes do fechamento do salão. Isso evita novos pedidos na cozinha e no bar no fim da noite.",
-    "alerta": "",
-    "fechamento": "",
-    "relacionados": [
-      {
-        "id": "regras-operacao",
-        "titulo": "Configurações Avançadas e Regras"
+        "titulo": "Insira a Identidade Visual (Logomarca e Fachada)",
+        "descricao": "No bloco lateral direito **IMAGENS**, faça o upload da identidade visual da sua marca clicando no botão **Trocar**:\n\n• **Perfil (Logomarca):** Proporção 1:1 recomendada de **512 × 512 px**. Esta imagem é a assinatura da sua casa, aparecendo nos totens, comprovantes e no cabeçalho do cardápio.\n• **Capa (Fachada / Banner):** Proporção 16:9 recomendada de **1600 × 900 px**. É o banner panorâmico que recepciona o cliente no topo da página de autoatendimento online.",
+        "imagem": "images/artigos/configuracoes_passo_salvar.png"
       },
       {
-        "id": "notificacoes-push",
-        "titulo": "Como enviar Notificações Push para clientes"
+        "numero": 4,
+        "titulo": "Configure a Grade de Horários e Operação Recorrente",
+        "descricao": "No bloco **HORÁRIO DE FUNCIONAMENTO**, defina a rotina operacional da casa dia a dia:\n\n1. Ative a chave rosa correspondente a cada dia da semana em que o estabelecimento estiver aberto (Seg, Ter, Qua, Qui, Sex, Sáb, Dom).\n2. Insira os horários exatos de **Abertura** (ex.: `16:30`) e **Fechamento** (ex.: `00:30`). Para dias com turnos estendidos no final de semana, ajuste conforme sua grade (ex.: `08:00` às `17:00`).\n3. No campo inferior **Administração iTicket**, certifique-se de manter a opção **Horário recorrente** ativada. Essa opção garante que a mesma escala se renove automaticamente a cada semana, sem exigir liberação manual diária.",
+        "imagem": "images/artigos/configuracoes_passo_salvar.png"
+      },
+      {
+        "numero": 5,
+        "titulo": "Preencha o Endereço e o Administrador Master Responsável",
+        "descricao": "No bloco **ENDEREÇO**, digite o **CEP** do estabelecimento para autopreencher a Rua, Bairro e Cidade, completando com o **Número** e **Complemento**.\n\nLogo abaixo, em **ADMINISTRAÇÃO ITICKET**, confira o nome do gestor ou consultor responsável técnico vinculado à sua conta iTicket. Esse vínculo agiliza atendimentos e garante alinhamento direto com o time de suporte CX.",
+        "imagem": "images/artigos/configuracoes_passo_salvar.png"
+      },
+      {
+        "numero": 6,
+        "titulo": "Salve as Alterações na Barra de Ação Flutuante",
+        "descricao": "Sempre que qualquer alteração for realizada nesta tela, o sistema exibirá uma barra preta flutuante no canto inferior direito com o aviso **'Alterações não salvas'**.\n\nClique no botão rosa **Salvar** para confirmar as atualizações. O sistema sincronizará imediatamente as informações em tempo real com todos os pontos de venda (PDVs), totens e maquininhas ativas da casa.",
+        "imagem": "images/artigos/configuracoes_passo_salvar.png"
+      }
+    ],
+    "dicaOuro": "💡 **Dica de Ouro de CX:** Na grade de horários, programe o horário de encerramento do sistema no iTicket para **15 a 30 minutos após o fechamento da cozinha e do bar**. Esse intervalo de tolerância permite que sua equipe feche mesas, realize sangrias de caixa e confira comandas pendentes no salão sem ser surpreendida pelo bloqueio antecipado do expediente.",
+    "alerta": "⚠️ **Atenção aos Arquivos de Imagem:** Utilize imagens com boa iluminação e contraste, preferencialmente nos formatos **PNG** ou **JPG** de até **3 MB**. Evite fotos com textos pequenos ou detalhes que fiquem ilegíveis quando reduzidos na tela compacta das maquininhas POS.",
+    "fechamento": "Pronto! Com os Dados Gerais e a Identidade Visual salvos, a sua casa já possui presença profissional em todos os terminais. O próximo passo recomendado é configurar o [Cardápio Digital](artigo.html?id=regras-operacao) ou cadastrar a sua [Equipe de Colaboradores](artigo.html?id=cadastro-colaboradores).",
+    "relacionados": [
+      {
+        "id": "cadastro-colaboradores",
+        "titulo": "Como Cadastrar Colaboradores e Funções"
+      },
+      {
+        "id": "regras-operacao",
+        "titulo": "Configurações Avançadas de Operação e Regras"
+      },
+      {
+        "id": "relatorios-transacoes",
+        "titulo": "Consulta de Transações e Vendas em Tempo Real"
       }
     ]
   },
