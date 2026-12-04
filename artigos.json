@@ -11,12 +11,7 @@
     "videoUrl": "",
     "gifUrl": "images/artigos/configuracoes_iniciais.gif",
     "descricao": "Configure os dados principais, horários de funcionamento e a identidade visual da sua marca. Essas informações são sincronizadas automaticamente com o Cardápio Digital, totens de autoatendimento, comandas e comprovantes emitidos nas maquininhas.",
-    "prerequisitos": [
-      "Logomarca da casa em formato quadrado (PNG ou JPG, 512 × 512 px).",
-      "Foto de capa ou fachada panorâmica (PNG ou JPG, 1600 × 900 px).",
-      "Endereço oficial e horários de funcionamento da semana.",
-      "Acesso com perfil de Administrador no Portal iTicket."
-    ],
+    "prerequisitos": [],
     "passos": [
       {
         "numero": 1,
