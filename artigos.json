@@ -21,12 +21,12 @@
       {
         "numero": 2,
         "titulo": "Preencha os Dados do Negócio e Imagens",
-        "descricao": "No formulário principal, configure os dados visíveis aos clientes:\n\n• **Nome *:** Digite o nome oficial do estabelecimento (impresso em comandas, cupons fiscais e totens).\n• **Categoria e Tipo de Local:** Selecione o segmento da operação (ex.: *Gastronômico* / *Restaurante*).\n• **Logomarca (Perfil):** Clique em **Trocar** e envie seu logo quadrado (**512 × 512 px**).\n• **Capa (Banner):** Clique em **Trocar** e envie a foto da fachada ou banner da casa (**1600 × 900 px**)."
+        "descricao": "No formulário principal, configure os dados visíveis aos clientes:\n\n• **Nome *:** Digite o nome oficial do estabelecimento (impresso em comandas, cupons fiscais e totens).\n• **Categoria e Tipo de Local:** Selecione o segmento da operação (ex.: *Gastronômico* / *Restaurante*).\n• **Logomarca (Perfil):** Clique em **Trocar** e envie seu logo quadrado (**512 × 512 px**).\n• **Capa (Banner):** Clique em **Trocar** e envie a foto da fachada ou banner da casa (**1600 × 900 px**).\n\n⚠️ **Formatos aceitos:** Imagens nítidas em **PNG** ou **JPG** de até **3 MB**."
       },
       {
         "numero": 3,
         "titulo": "Defina os Horários e o Endereço",
-        "descricao": "Complete a grade operacional do estabelecimento:\n\n• **Horário de Funcionamento:** Ative os switches dos dias de atendimento e preencha os horários de **Abertura** e **Fechamento**.\n• **Horário Recorrente:** Mantenha a chave ativada para que a programação se repita automaticamente toda semana.\n• **Endereço:** Digite o **CEP** para buscar a rua e o bairro, completando com o **Número** e **Complemento**."
+        "descricao": "Complete a grade operacional do estabelecimento:\n\n• **Horário de Funcionamento:** Ative as chaves dos dias de atendimento e defina os horários de **Abertura** e **Fechamento**.\n• **Horário Recorrente:** Mantenha ativado para que a escala se repita automaticamente toda semana.\n• **Endereço:** Digite o **CEP** para buscar a rua e o bairro, completando com o **Número** e **Complemento**.\n\n💡 **Dica de Operação:** Programe o encerramento do sistema no iTicket para **15 a 30 minutos após o fechamento da cozinha e do bar**. Esse intervalo permite que a equipe feche mesas e faça sangrias no salão sem bloqueio de turno."
       },
       {
         "numero": 4,
@@ -34,8 +34,8 @@
         "descricao": "Ao editar qualquer informação, uma barra preta flutuante surgirá no canto inferior direito informando **Alterações não salvas**.\n\nClique no botão rosa **Salvar**. As atualizações serão sincronizadas imediatamente em todos os pontos de venda (PDVs), totens e maquininhas ativas da casa."
       }
     ],
-    "dicaOuro": "💡 **Dica de Ouro de CX:** Programe o horário de encerramento do sistema no iTicket para **15 a 30 minutos após o fechamento da cozinha e do bar**. Esse intervalo permite que a equipe finalize sangrias e feche comandas no salão sem bloqueio de turno.",
-    "alerta": "⚠️ **Atenção às Imagens:** Envie arquivos nítidos em **PNG** ou **JPG** de até **3 MB**. Evite logos com textos muito finos que fiquem difíceis de ler nas telas compactas das maquininhas POS.",
+    "dicaOuro": "",
+    "alerta": "",
     "fechamento": "Pronto! Dados gerais salvos. O próximo passo recomendado é configurar seu [Cardápio Digital](artigo.html?id=regras-operacao) ou cadastrar a sua [Equipe de Colaboradores](artigo.html?id=cadastro-colaboradores).",
     "relacionados": [
       {
