@@ -1769,5 +1769,695 @@
         "titulo": "Como monitorar o ritmo de vendas ao vivo"
       }
     ]
+  },
+  "atualizar-app-maquininha": {
+    "id": "atualizar-app-maquininha",
+    "titulo": "Como Atualizar o Aplicativo iTicket na Maquininha PagBank",
+    "categoria": "Maquininhas & Totens",
+    "categoriaId": "terminais",
+    "icone": "system_update",
+    "corIconeBg": "bg-amber-50 text-amber-600 border border-amber-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Mantenha o aplicativo iTicket atualizado no seu terminal SmartPOS para ter acesso às últimas correções de velocidade, estabilidade na leitura de cartões e novos recursos operacionais.",
+    "prerequisitos": [
+      "Maquininha SmartPOS PagBank ligada e carregada.",
+      "Conexão ativa à internet (Wi-Fi estável ou chip 4G com sinal)."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Acesse a Tela Inicial do Terminal",
+        "descricao": "Se estiver com o app iTicket aberto em tela cheia, saia para o menu principal do sistema operacional da maquininha clicando no botão circular de início ou no botão de voltar."
+      },
+      {
+        "numero": 2,
+        "titulo": "Abra a Loja de Apps PagBank",
+        "descricao": "Na grade de aplicativos instalados, localize e toque no aplicativo **Loja de Apps** (em alguns modelos PagBank, a loja fica localizada dentro do menu **Suporte**)."
+      },
+      {
+        "numero": 3,
+        "titulo": "Verifique Atualizações Disponíveis",
+        "descricao": "Localize o aplicativo **iTicket** na lista. Se houver uma nova versão liberada para o seu terminal, surgirá um aviso em destaque com o botão **Atualizar**."
+      },
+      {
+        "numero": 4,
+        "titulo": "Inicie o Download e Conclua",
+        "descricao": "Toque em **Atualizar** e aguarde a barra de progresso. O download e a instalação levam menos de 1 minuto. Assim que terminar, toque em **Abrir** para retornar à tela de vendas."
+      }
+    ],
+    "dicaOuro": "Realize essa verificação sempre no início do expediente (quinta ou sexta-feira à tarde), garantindo que todas as máquinas estejam 100% preparadas antes do pico da noite.",
+    "alerta": "Nunca desligue ou reinicie a maquininha enquanto o download da atualização estiver em andamento.",
+    "fechamento": "Pronto! O aplicativo iTicket está na versão mais recente. Caso o botão de atualizar não apareça mesmo com novidades anunciadas, [entre em contato com o Suporte](novo-ticket.html) com o número de série (SN) da máquina.",
+    "relacionados": [
+      {
+        "id": "erro-sv05-maquininha",
+        "titulo": "Erro SV05 na Maquininha: O que Fazer e Como Resolver"
+      },
+      {
+        "id": "maquininha-logout-sessao",
+        "titulo": "Sessão Encerrada no Terminal: Por que Acontece e Como Reconectar"
+      }
+    ]
+  },
+  "erro-sv05-maquininha": {
+    "id": "erro-sv05-maquininha",
+    "titulo": "Erro SV05 na Maquininha: O que Fazer e Como Resolver",
+    "categoria": "Maquininhas & Totens",
+    "categoriaId": "terminais",
+    "icone": "wifi_off",
+    "corIconeBg": "bg-rose-50 text-rose-600 border border-rose-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "O erro SV05 é uma mensagem temporária da rede de pagamentos que indica instabilidade ou perda momentânea de comunicação com a operadora de cartões na hora da cobrança.",
+    "prerequisitos": [
+      "Maquininha com chip de dados ativo e rede Wi-Fi disponível."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Alterne a Conexão de Internet",
+        "descricao": "Arraste a barra superior da maquininha para baixo. Se o terminal estiver no **Wi-Fi**, desligue o Wi-Fi para que ele assuma o **4G do chip**. Caso já esteja no chip e o sinal local esteja fraco, conecte à rede Wi-Fi do bar."
+      },
+      {
+        "numero": 2,
+        "titulo": "Reinicie o Aplicativo iTicket",
+        "descricao": "Feche o aplicativo iTicket na visualização de multitarefas ou desligue e ligue o terminal pelo botão lateral de energia para limpar a memória temporária."
+      },
+      {
+        "numero": 3,
+        "titulo": "Faça um Teste Rápido de R$ 1,00",
+        "descricao": "Abra o aplicativo **PagVendas** ou o próprio **iTicket** e passe uma venda de teste de **R$ 1,00** no débito. Se passar com sucesso, a conexão foi restabelecida e o caixa pode voltar a operar normalmente."
+      }
+    ],
+    "dicaOuro": "Durante horários de pico em salões cheios, a rede Wi-Fi costuma sofrer interferência de celulares de clientes. Manter as maquininhas operando pelo 4G do chip próprio é a prática mais segura.",
+    "alerta": "Se o erro ocorrer em todas as máquinas ao mesmo tempo, pode se tratar de uma oscilação geral na adquirente. Use outra maquininha reserva enquanto a rede se estabiliza.",
+    "fechamento": "Se o erro persistir após os 3 passos, anote o **Número de Série (SN)** gravado na etiqueta atrás da maquininha e [abra um ticket no suporte](novo-ticket.html).",
+    "relacionados": [
+      {
+        "id": "atualizar-app-maquininha",
+        "titulo": "Como Atualizar o Aplicativo iTicket na Maquininha PagBank"
+      },
+      {
+        "id": "erro-r62-maquininha",
+        "titulo": "Erro R-62 na Maquininha: Recusa Bancária e Como Proceder"
+      }
+    ]
+  },
+  "erro-r62-maquininha": {
+    "id": "erro-r62-maquininha",
+    "titulo": "Erro R-62 na Maquininha: Recusa Bancária e Como Proceder",
+    "categoria": "Maquininhas & Totens",
+    "categoriaId": "terminais",
+    "icone": "credit_card_off",
+    "corIconeBg": "bg-rose-50 text-rose-600 border border-rose-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "O erro R-62 ocorre quando a instituição bancária do cliente bloqueia preventivamente a transação (por suspeita de segurança, limite ou horário) ou quando há divergência no chip do cartão.",
+    "prerequisitos": [
+      "Operador de caixa ou atendente com acesso ao terminal."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Oriente o Cliente com Calma",
+        "descricao": "Explique com empatia que a recusa partiu do banco emissor do cartão. Peça para o cliente checar o aplicativo do banco no celular (frequentemente há uma notificação solicitando autorização imediata da compra)."
+      },
+      {
+        "numero": 2,
+        "titulo": "Ofereça Método Alternativo de Pagamento",
+        "descricao": "Para não reter a fila do caixa, ofereça imediatamente pagar por **Pix**, **outro cartão de crédito/débito** ou aproximar pelo celular (Apple Pay / Carteira do Google)."
+      },
+      {
+        "numero": 3,
+        "titulo": "Verifique se o Erro é Específico",
+        "descricao": "Passe o cartão de outro cliente em seguida. Se os outros cartões passarem normalmente, o terminal está 100% íntegro e a ocorrência era restrita àquele cartão pontual."
+      }
+    ],
+    "dicaOuro": "Nunca diga ao cliente de forma ríspida que o cartão 'não tem limite'. A abordagem recomendada é: *'O banco solicitou uma confirmação de segurança no seu app, podemos tentar por Pix ou outro cartão enquanto você valida?'*.",
+    "alerta": "Caso o erro R-62 passe a acontecer em todos os cartões de clientes diferentes na mesma máquina, reinicie o terminal imediatamente.",
+    "fechamento": "Operação segura e fila fluindo! Para dúvidas sobre cancelamentos de vendas com erro, confira [Como Cancelar e Estornar uma Venda](artigo.html?id=cancelar-estornar-venda).",
+    "relacionados": [
+      {
+        "id": "erro-sv05-maquininha",
+        "titulo": "Erro SV05 na Maquininha: O que Fazer e Como Resolver"
+      },
+      {
+        "id": "cancelar-estornar-venda",
+        "titulo": "Como Cancelar e Estornar uma Venda"
+      }
+    ]
+  },
+  "totem-pareamento-maquininha": {
+    "id": "totem-pareamento-maquininha",
+    "titulo": "Como Vincular a Maquininha ao Totem de Autoatendimento",
+    "categoria": "Maquininhas & Totens",
+    "categoriaId": "terminais",
+    "icone": "devices",
+    "corIconeBg": "bg-sky-50 text-sky-600 border border-sky-200/70",
+    "tempoLeitura": "3 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Aprenda a parear o terminal de pagamento SmartPOS PagBank ao totem de autoatendimento para que as cobranças dos pedidos sejam processadas com total autonomia pelos clientes.",
+    "prerequisitos": [
+      "Totem de autoatendimento ligado e conectado à rede do bar.",
+      "Maquininha de cartão conectada à mesma rede Wi-Fi do totem.",
+      "Aplicativo do Totem atualizado na versão mais recente."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Prepare a Maquininha",
+        "descricao": "Ligue a maquininha PagBank, abra o aplicativo **iTicket** e confirme que ela está logada no estabelecimento correto e conectada à mesma rede Wi-Fi do Totem."
+      },
+      {
+        "numero": 2,
+        "titulo": "Acesse as Configurações do Totem",
+        "descricao": "Na tela do totem, toque no canto superior (ou mantenha pressionado o rodapé conforme instrução do seu modelo) e insira a senha de gerente para abrir o menu de configurações."
+      },
+      {
+        "numero": 3,
+        "titulo": "Vincule o Terminal de Pagamento",
+        "descricao": "Na aba **Terminais de Pagamento**, o totem fará uma varredura automática dos aparelhos disponíveis na rede local. Localize o nome ou o Número de Série (SN) da sua maquininha e toque em **Conectar / Vincular**."
+      },
+      {
+        "numero": 4,
+        "titulo": "Realize uma Venda Teste",
+        "descricao": "Selecione um item de baixo valor no cardápio do totem e avance para o pagamento. O valor deve ser transferido instantaneamente para a tela da maquininha pareada, aguardando aproximação ou inserção do cartão."
+      }
+    ],
+    "dicaOuro": "Mantenha o totem e a maquininha sempre conectados na mesma frequência de Wi-Fi (preferencialmente 5GHz para menor latência na resposta de pagamentos Pix).",
+    "alerta": "Se o totem exibir a mensagem 'Nenhum evento disponível', verifique se o estabelecimento está com turno ativo e cardápio publicado no painel web.",
+    "fechamento": "Totem pronto para acelerar suas vendas de balcão! Confira também [Como Organizar o Cardápio](artigo.html?id=organizar-cardapio) para destacar os itens mais vendidos na tela inicial.",
+    "relacionados": [
+      {
+        "id": "totem-atualizar-apk-pendrive",
+        "titulo": "Como Atualizar o Totem via Pendrive e Corrigir Rotação de Tela"
+      },
+      {
+        "id": "organizar-cardapio",
+        "titulo": "Organizando o Cardápio"
+      }
+    ]
+  },
+  "totem-atualizar-apk-pendrive": {
+    "id": "totem-atualizar-apk-pendrive",
+    "titulo": "Como Atualizar o Totem via Pendrive e Corrigir Rotação de Tela",
+    "categoria": "Maquininhas & Totens",
+    "categoriaId": "terminais",
+    "icone": "screen_rotation",
+    "corIconeBg": "bg-indigo-50 text-indigo-600 border border-indigo-200/70",
+    "tempoLeitura": "3 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Guia prático para realizar a atualização manual do aplicativo do totem utilizando um pendrive USB e corrigir a orientação de tela (retrato vs. paisagem) caso fique invertida.",
+    "prerequisitos": [
+      "Pendrive USB formatado em FAT32 contendo o arquivo APK fornecido pelo Suporte iTicket.",
+      "Acesso às portas USB traseiras ou inferiores da estrutura do totem."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Conecte o Pendrive no Totem",
+        "descricao": "Insira o pendrive com o arquivo atualizado na porta USB disponível do totem. Saia do aplicativo iTicket acessando a área de trabalho do Android com a senha administrativa."
+      },
+      {
+        "numero": 2,
+        "titulo": "Instale a Nova Versão do APK",
+        "descricao": "Abra o aplicativo **Gerenciador de Arquivos** do Android, selecione a pasta **USB**, toque sobre o instalador do iTicket Totem e clique em **Instalar** (substituir versão atual)."
+      },
+      {
+        "numero": 3,
+        "titulo": "Ajuste a Rotação de Tela (se necessário)",
+        "descricao": "Se ao abrir o app a tela estiver deitada ou invertida, acesse as **Configurações do Android > Tela > Rotação** ou abra o app auxiliar de rotação e selecione **Retrato (Portrait 90° ou 270°)** até o encaixe ficar perfeito."
+      }
+    ],
+    "dicaOuro": "Após concluir a instalação, remova o pendrive e guarde-o em local seguro para que clientes não mexam nas conexões físicas traseiras do equipamento.",
+    "alerta": "Caso o Android solicite permissão de 'Instalar aplicativos de fontes desconhecidas', ative a permissão para o Gerenciador de Arquivos e prossiga.",
+    "fechamento": "Totem atualizado e calibrado na vertical! Em caso de dúvidas no pareamento de periféricos, veja [Como Vincular a Maquininha ao Totem](artigo.html?id=totem-pareamento-maquininha).",
+    "relacionados": [
+      {
+        "id": "totem-pareamento-maquininha",
+        "titulo": "Como Vincular a Maquininha ao Totem de Autoatendimento"
+      }
+    ]
+  },
+  "maquininha-logout-sessao": {
+    "id": "maquininha-logout-sessao",
+    "titulo": "Sessão Encerrada no Terminal: Por que Acontece e Como Reconectar",
+    "categoria": "Maquininhas & Totens",
+    "categoriaId": "terminais",
+    "icone": "lock_open",
+    "corIconeBg": "bg-slate-50 text-slate-600 border border-slate-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Entenda por que o aplicativo do terminal solicita login periodicamente e saiba como restabelecer o acesso do operador de forma rápida e segura.",
+    "prerequisitos": [
+      "E-mail ou usuário e senha cadastrados do operador.",
+      "Terminal conectado à internet."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Compreenda a Política de Segurança",
+        "descricao": "Para proteger os dados financeiros do seu estabelecimento e evitar lançamentos indevidos após a troca de turnos, o iTicket encerra a sessão ativa após longos períodos de inatividade ou na virada de data."
+      },
+      {
+        "numero": 2,
+        "titulo": "Insira as Credenciais do Operador",
+        "descricao": "Na tela de login exibida, digite o e-mail ou código de usuário e a senha definida no cadastro de colaboradores. Toque em **Entrar**."
+      },
+      {
+        "numero": 3,
+        "titulo": "Selecione o Terminal e Caixa",
+        "descricao": "Selecione o nome do terminal correspondente à sua posição de trabalho (ex.: *Caixa Bar 01*) e confirme para iniciar a operação normalmente."
+      }
+    ],
+    "dicaOuro": "Oriente cada colaborador a utilizar sua própria senha. Isso assegura que o Relatório de Vendas por Colaborador aponte com 100% de exatidão quem realizou cada transação.",
+    "alerta": "Se o colaborador esqueceu a senha, o administrador pode redefini-la em poucos segundos no painel web em Colaboradores.",
+    "fechamento": "Login restabelecido com sucesso! Veja também [Como Cadastrar Colaboradores e Funções](artigo.html?id=cadastro-colaboradores).",
+    "relacionados": [
+      {
+        "id": "equipe-permissoes",
+        "titulo": "Cadastrar Novo Colaborador"
+      },
+      {
+        "id": "redefinir-senha-equipe",
+        "titulo": "Gestão de Colaboradores"
+      }
+    ]
+  },
+  "guardian-instalacao-conexao": {
+    "id": "guardian-instalacao-conexao",
+    "titulo": "Como Instalar e Conectar a Impressora de Comandas no Guardian",
+    "categoria": "Impressão & Guardian",
+    "categoriaId": "impressao",
+    "icone": "settings_ethernet",
+    "corIconeBg": "bg-sky-50 text-sky-600 border border-sky-200/70",
+    "tempoLeitura": "3 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "O Guardian é o serviço que conecta o sistema iTicket às impressoras térmicas da sua cozinha e bar, disparando a impressão de fichas e comandas de preparo instantaneamente.",
+    "prerequisitos": [
+      "Computador Windows local conectado à mesma rede Wi-Fi/cabo das impressoras.",
+      "Impressoras térmicas (Epson, Bematech, Elgin, etc.) ligadas com bobina de papel instalada.",
+      "Instalador do iTicket Guardian."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Instale o Guardian no Computador",
+        "descricao": "Execute o instalador do Guardian no computador da gerência ou caixa principal. Siga os passos na tela e confirme a inicialização do programa."
+      },
+      {
+        "numero": 2,
+        "titulo": "Identifique as Impressoras na Rede",
+        "descricao": "Abra o painel do Guardian. O software identificará automaticamente as impressoras térmicas instaladas no Windows (via USB ou IP de rede)."
+      },
+      {
+        "numero": 3,
+        "titulo": "Vincule o Setor de Produção",
+        "descricao": "No painel do iTicket Web (Configurações > Impressoras), associe cada impressora ao seu respectivo setor: defina qual impressora é responsável pela **Cozinha** e qual atende as bebidas do **Bar**."
+      },
+      {
+        "numero": 4,
+        "titulo": "Envie uma Impressão de Teste",
+        "descricao": "No painel do Guardian, clique no botão **Imprimir Página de Teste**. A comandeira emitirá uma ficha com data, hora e status de conexão aprovado."
+      }
+    ],
+    "dicaOuro": "Fixe o endereço de IP da impressora de rede no roteador do bar para evitar que uma reinicialização de modem altere o caminho de impressão.",
+    "alerta": "O computador que roda o Guardian deve permanecer ligado durante todo o horário de atendimento para que as impressões da pista não sejam interrompidas.",
+    "fechamento": "Comunicação entre iTicket e comandeiras ativada! Em caso de interrupções na impressão durante o evento, consulte [Impressora Parou de Imprimir](artigo.html?id=guardian-impressora-parou).",
+    "relacionados": [
+      {
+        "id": "guardian-impressora-parou",
+        "titulo": "Impressora Parou de Imprimir Comandas: Passo a Passo Rápido"
+      },
+      {
+        "id": "guardian-desperdicio-papel-corte",
+        "titulo": "Ajuste de Corte e Economia de Bobina nas Comandeiras Térmicas"
+      }
+    ]
+  },
+  "guardian-impressora-parou": {
+    "id": "guardian-impressora-parou",
+    "titulo": "Impressora Parou de Imprimir Comandas: Passo a Passo Rápido",
+    "categoria": "Impressão & Guardian",
+    "categoriaId": "impressao",
+    "icone": "print_disabled",
+    "corIconeBg": "bg-rose-50 text-rose-600 border border-rose-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Se os pedidos da cozinha ou bar pararam de sair na impressora térmica no meio da operação, siga este checklist direto para destravar a fila de impressão.",
+    "prerequisitos": [
+      "Acesso ao computador onde o Guardian está instalado e às impressoras físicas."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Checagem Física da Impressora",
+        "descricao": "Verifique se a luz da comandeira está acesa na cor azul/verde. Se estiver vermelha piscando, a bobina de papel acabou ou a tampa está mal fechada. Substitua a bobina e feche com firmeza."
+      },
+      {
+        "numero": 2,
+        "titulo": "Confira se o Guardian está Aberto",
+        "descricao": "No computador local, veja se o ícone do **Guardian** está ativo perto do relógio do Windows. Se estiver fechado, abra o Guardian pelo ícone na Área de Trabalho."
+      },
+      {
+        "numero": 3,
+        "titulo": "Verifique Pop-ups de Inicialização",
+        "descricao": "Em alguns computadores, ao reiniciar o sistema surge uma janela de confirmação na tela. Clique em **OK** nessa janela para que o serviço libere o envio das fichas pendentes."
+      },
+      {
+        "numero": 4,
+        "titulo": "Reinicie a Impressora",
+        "descricao": "Desligue a impressora térmica no botão frontal, aguarde 5 segundos e ligue novamente. O Guardian reenviará os pedidos que estavam represados na fila."
+      }
+    ],
+    "dicaOuro": "Enquanto normaliza a impressora física, a equipe pode visualizar todos os pedidos entrando normalmente pelo monitor da cozinha (KDS).",
+    "alerta": "Nunca puxe o papel térmico com a tampa fechada para não danificar as engrenagens da guilhotina de corte.",
+    "fechamento": "Fila destravada e cozinha a todo vapor! Para monitorar os pedidos em tempo real na tela, veja [Como Gerenciar a Fila no KDS](artigo.html?id=operacao-kds).",
+    "relacionados": [
+      {
+        "id": "guardian-instalacao-conexao",
+        "titulo": "Como Instalar e Conectar a Impressora de Comandas no Guardian"
+      },
+      {
+        "id": "operacao-kds",
+        "titulo": "Como gerenciar a Fila de Preparo no dia a dia."
+      }
+    ]
+  },
+  "guardian-desperdicio-papel-corte": {
+    "id": "guardian-desperdicio-papel-corte",
+    "titulo": "Ajuste de Corte e Economia de Bobina nas Comandeiras Térmicas",
+    "categoria": "Impressão & Guardian",
+    "categoriaId": "impressao",
+    "icone": "content_cut",
+    "corIconeBg": "bg-emerald-50 text-emerald-600 border border-emerald-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Aprenda a calibrar o avanço de papel e o acionamento da guilhotina para evitar desperdício de bobina térmica e evitar cortes cortando o texto dos pedidos.",
+    "prerequisitos": [
+      "Acesso ao aplicativo Guardian no computador do caixa."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Abra as Configurações de Layout no Guardian",
+        "descricao": "No painel do Guardian, clique no menu **Configurações de Impressão** e selecione o modelo da sua impressora comandeira."
+      },
+      {
+        "numero": 2,
+        "titulo": "Ajuste as Linhas de Salto (Feed)",
+        "descricao": "Se a impressora estiver cortando muito longe do texto (gastando papel em branco), reduza as **Linhas de Avanço Final** para **2 ou 3**. Se estiver cortando em cima da última linha de itens, aumente para **4**."
+      },
+      {
+        "numero": 3,
+        "titulo": "Salve e Valide com um Teste",
+        "descricao": "Clique em **Salvar Parâmetros** e dispare um teste de comanda. O corte deve acontecer logo após o rodapé com os dados do cliente e da mesa."
+      }
+    ],
+    "dicaOuro": "Utilizar o avanço calibrado reduz em até 30% o consumo mensal de bobinas térmicas em operações de alto volume.",
+    "alerta": "Utilize sempre bobinas térmicas de boa qualidade (gramatura 48g a 55g) para preservar a cabeça de impressão e manter a nitidez do texto.",
+    "fechamento": "Impressão econômica e nítida configurada com sucesso!",
+    "relacionados": [
+      {
+        "id": "guardian-instalacao-conexao",
+        "titulo": "Como Instalar e Conectar a Impressora de Comandas no Guardian"
+      }
+    ]
+  },
+  "pagbank-identificador-marketplace": {
+    "id": "pagbank-identificador-marketplace",
+    "titulo": "Como Obter o Identificador de Marketplace (Token PagBank)",
+    "categoria": "Onboarding & PagBank",
+    "categoriaId": "onboarding",
+    "icone": "key",
+    "corIconeBg": "bg-emerald-50 text-emerald-600 border border-emerald-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "O Identificador para Marketplace (código iniciado em ACCO_) é o código de integração que autoriza o iTicket a repassar suas vendas direto para a sua conta PagBank.",
+    "prerequisitos": [
+      "Conta PagBank aprovada vinculada ao CNPJ do estabelecimento.",
+      "Acesso à conta pelo navegador de um computador (desktop/notebook)."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Acesse a Conta PagBank pelo Computador",
+        "descricao": "Abra o navegador no seu computador e acesse o site oficial do **PagBank (pagbank.com.br)**. Faça login com o e-mail e senha do titular da conta PJ."
+      },
+      {
+        "numero": 2,
+        "titulo": "Navegue até a Seção de Vendas",
+        "descricao": "No menu lateral esquerdo da tela principal, clique na opção **Vendas**."
+      },
+      {
+        "numero": 3,
+        "titulo": "Localize o Identificador para Marketplace",
+        "descricao": "Role a página de Vendas até encontrar o bloco **Identificador para Marketplace**."
+      },
+      {
+        "numero": 4,
+        "titulo": "Copie e Compartilhe o Código",
+        "descricao": "Copie o código gerado na tela (ele inicia com **ACCO_** seguido de uma sequência alfanumérica). Envie esse código para o seu especialista de onboarding iTicket junto com o e-mail de cadastro."
+      }
+    ],
+    "dicaOuro": "Essa opção de Marketplace **não aparece no aplicativo de celular do PagBank**. É obrigatório realizar o acesso pelo navegador do computador.",
+    "alerta": "O responsável legal da conta PagBank precisa constar no Quadro Societário (QSA) do CNPJ contratual para garantir a liberação das vendas sem bloqueios bancários.",
+    "fechamento": "Com o código ACCO_ em mãos, nossa equipe configurará os repasses automáticos na sua conta em instantes!",
+    "relacionados": [
+      {
+        "id": "ativar-novas-maquininhas",
+        "titulo": "Como Ativar as Novas Maquininhas PagBank na Entrega"
+      },
+      {
+        "id": "split-repasses-automaticos",
+        "titulo": "Como Funciona o Split de Pagamentos e Repasse Automático"
+      }
+    ]
+  },
+  "ativar-novas-maquininhas": {
+    "id": "ativar-novas-maquininhas",
+    "titulo": "Como Ativar as Novas Maquininhas PagBank na Entrega",
+    "categoria": "Onboarding & PagBank",
+    "categoriaId": "onboarding",
+    "icone": "check_circle",
+    "corIconeBg": "bg-emerald-50 text-emerald-600 border border-emerald-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Ao receber seus terminais SmartPOS da transportadora, siga este passo a passo conjunto com a equipe de onboarding para vinculá-los à sua operação.",
+    "prerequisitos": [
+      "Maquininhas físicas em mãos com bateria carregada.",
+      "Contrato de prestação de serviços com assinatura digital Gov.br concluída.",
+      "Acesso ao gerente ou titular da conta PagBank."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Ligue o Equipamento",
+        "descricao": "Pressione o botão liga/desliga lateral do terminal por 3 segundos. Aguarde o carregamento do sistema e avance da tela inicial de Boas-Vindas."
+      },
+      {
+        "numero": 2,
+        "titulo": "Localize o Código de Ativação",
+        "descricao": "A maquininha exibirá na tela uma solicitação de **Código de Ativação**. Esse código vincula o terminal exclusivamente à sua conta bancária PagBank."
+      },
+      {
+        "numero": 3,
+        "titulo": "Confirme com o Especialista iTicket",
+        "descricao": "Informe a numeração de ativação e o Número de Série (SN gravado no verso do aparelho) ao especialista de Suporte/Onboarding da iTicket para que a retaguarda libere os aplicativos de venda."
+      }
+    ],
+    "dicaOuro": "Numere cada maquininha fisicamente com uma pequena etiqueta (ex.: Maquininha 01, Maquininha 02). Isso facilita a auditoria de turnos e fechamentos de operadores.",
+    "alerta": "Guarde a embalagem original e os carregadores dos terminais para eventuais manutenções logísticas.",
+    "fechamento": "Maquininha pronta para vender! Em seguida, confira [Como Atualizar o Aplicativo na Maquininha](artigo.html?id=atualizar-app-maquininha).",
+    "relacionados": [
+      {
+        "id": "atualizar-app-maquininha",
+        "titulo": "Como Atualizar o Aplicativo iTicket na Maquininha PagBank"
+      },
+      {
+        "id": "pagbank-identificador-marketplace",
+        "titulo": "Como Obter o Identificador de Marketplace (Token PagBank)"
+      }
+    ]
+  },
+  "split-repasses-automaticos": {
+    "id": "split-repasses-automaticos",
+    "titulo": "Como Funciona o Split de Pagamentos e Repasse Automático",
+    "categoria": "Onboarding & PagBank",
+    "categoriaId": "onboarding",
+    "icone": "call_split",
+    "corIconeBg": "bg-indigo-50 text-indigo-600 border border-indigo-200/70",
+    "tempoLeitura": "3 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Entenda como funciona o Split de pagamentos no iTicket para divisão transparente de receitas, taxas de administração e repasses bancários.",
+    "prerequisitos": [
+      "Identificador de Marketplace (ACCO_) cadastrado e validado na plataforma."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "O que é o Split Automático?",
+        "descricao": "O Split é uma funcionalidade que divide automaticamente o valor de cada transação de cartão ou Pix entre as contas cadastradas, sem necessidade de transferências manuais ao fim da noite."
+      },
+      {
+        "numero": 2,
+        "titulo": "Acompanhamento no Painel",
+        "descricao": "Acesse a aba **Financeiro > Recebimentos** no Portal iTicket para auditar o valor bruto de cada venda, as taxas processadas e o valor líquido exato destinado à sua conta."
+      },
+      {
+        "numero": 3,
+        "titulo": "Prazo de Compensação",
+        "descricao": "As vendas por **Pix** caem em poucos minutos. As vendas em **Débito e Crédito** seguem a grade de liquidação contratada junto à adquirente PagBank."
+      }
+    ],
+    "dicaOuro": "Acompanhe seus repasses diretamente pelo extrato da conta PJ PagBank para conciliação bancária simplificada.",
+    "alerta": "Alterações de taxas ou de contas receptoras exigem termo de aditivo e validação prévia de segurança.",
+    "fechamento": "Gestão financeira transparente e sem trabalho manual!",
+    "relacionados": [
+      {
+        "id": "recebimentos-taxas",
+        "titulo": "Recebimentos Bancários e Fatura de Taxas"
+      },
+      {
+        "id": "consultar-transacoes",
+        "titulo": "Como consultar e exportar o histórico de Transações"
+      }
+    ]
+  },
+  "habilitacao-fiscal-nfce": {
+    "id": "habilitacao-fiscal-nfce",
+    "titulo": "Documentos e Certificado Digital A1 para Emissão de NFC-e",
+    "categoria": "Onboarding & PagBank",
+    "categoriaId": "onboarding",
+    "icone": "receipt_long",
+    "corIconeBg": "bg-emerald-50 text-emerald-600 border border-emerald-200/70",
+    "tempoLeitura": "3 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Saiba quais arquivos fiscais você deve solicitar ao seu contador para que o sistema emita os cupons fiscais eletrônicos (NFC-e) de forma legal e automática nas maquininhas.",
+    "prerequisitos": [
+      "Apoio do escritório de contabilidade do estabelecimento.",
+      "Empresa habilitada para emissão de NFC-e na SEFAZ do seu estado."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Certificado Digital A1 (.pfx)",
+        "descricao": "Solicite ao seu contador o arquivo do **Certificado Digital modelo A1** (formato `.pfx` ou `.p12`) acompanhado da respectiva senha de instalação. O certificado é o que assina juridicamente as notas fiscais."
+      },
+      {
+        "numero": 2,
+        "titulo": "Código de Segurança do Contribuinte (CSC e ID do Token)",
+        "descricao": "O contador deve emitir no portal da SEFAZ estadual o **Identificador do Token CSC** (ex.: 000001) e o **Código CSC** (sequência alfanumérica). Eles são exigidos pela Receita para imprimir o QR Code de consulta no cupom."
+      },
+      {
+        "numero": 3,
+        "titulo": "Inscrição Estadual e Regime Tributário",
+        "descricao": "Informe o número da **Inscrição Estadual (IE)** ativa da sua casa e o enquadramento tributário (Simples Nacional, Lucro Presumido ou Lucro Real)."
+      },
+      {
+        "numero": 4,
+        "titulo": "Classificação Fiscal dos Produtos (NCM e CEST)",
+        "descricao": "No cadastro de produtos do cardápio, preencha os dados tributários ou utilize a nossa ferramenta de **Preencher com IA** para sugestão automática dos códigos padrão de alimentação e bebidas."
+      }
+    ],
+    "dicaOuro": "Peça para o contador enviar os arquivos fiscais diretamente por e-mail para o onboarding iTicket, economizando tempo de validação.",
+    "alerta": "Sempre confirme os códigos fiscais (NCM/CST/CFOP) com o contador da casa para evitar multas tributárias por classificação inadequada de itens.",
+    "fechamento": "Retaguarda fiscal 100% blindada e em conformidade com a SEFAZ!",
+    "relacionados": [
+      {
+        "id": "cadastro-produtos",
+        "titulo": "Cadastrando Produtos"
+      }
+    ]
+  },
+  "cozinha-kds-pausada": {
+    "id": "cozinha-kds-pausada",
+    "titulo": "Como Reativar a Cozinha quando os Pedidos Estiverem Pausados",
+    "categoria": "Operação e Cozinha",
+    "categoriaId": "kds",
+    "icone": "play_circle",
+    "corIconeBg": "bg-rose-50 text-rose-600 border border-rose-200/70",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Saiba o que fazer caso a tela de preparo (KDS) ou os totens indiquem que a produção da cozinha está pausada por segurança em momentos de alta demanda.",
+    "prerequisitos": [
+      "Acesso ao monitor de preparo KDS na cozinha ou ao painel de controle do gestor."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Entenda a Pausa de Emergência",
+        "descricao": "O botão de pausa existe para que o chefe de cozinha possa interromper temporariamente a entrada de novos pedidos nos totens e cardápio digital quando a praça estiver sobrecarregada."
+      },
+      {
+        "numero": 2,
+        "titulo": "Localize o Botão no Topo do KDS",
+        "descricao": "Na barra superior da tela de preparo KDS, observe a barra de alerta amarela ou vermelha com o aviso **Produção Pausada**."
+      },
+      {
+        "numero": 3,
+        "titulo": "Clique em Reativar Pedidos",
+        "descricao": "Clique no botão verde **Reativar Cozinha** (ou **Retomar Pedidos**). Imediatamente o status voltará para normal e os clientes nos totens e no salão poderão voltar a fazer pedidos."
+      }
+    ],
+    "dicaOuro": "Antes de reativar, garanta que os pratos que estavam represados na tela foram finalizados e marcados como 'Pronto' para despoluir a visão da equipe.",
+    "alerta": "Enquanto a cozinha estiver pausada, os itens de preparo aparecem como temporariamente indisponíveis nos totens.",
+    "fechamento": "Produção liberada! Veja também [Como Gerenciar a Fila de Preparo](artigo.html?id=operacao-kds).",
+    "relacionados": [
+      {
+        "id": "operacao-kds",
+        "titulo": "Como gerenciar a Fila de Preparo no dia a dia."
+      }
+    ]
+  },
+  "divergencia-data-relatorio-caixa-aberto": {
+    "id": "divergencia-data-relatorio-caixa-aberto",
+    "titulo": "Divergência de Datas no Relatório de Vendas: Como Fechar Caixas Antigos",
+    "categoria": "Relatórios de Vendas",
+    "categoriaId": "relatorios",
+    "icone": "date_range",
+    "corIconeBg": "bg-primary/10 text-primary border border-primary/20",
+    "tempoLeitura": "2 min de leitura",
+    "atualizadoEm": "Dezembro, 2026",
+    "descricao": "Aprenda por que algumas vendas de sábado aparecem com data de domingo ou segunda-feira nos relatórios gerenciais e veja como fechar os períodos corretamente.",
+    "prerequisitos": [
+      "Perfil de Administrador ou Gerente Financeiro."
+    ],
+    "passos": [
+      {
+        "numero": 1,
+        "titulo": "Compreenda o Período de Caixa",
+        "descricao": "O sistema iTicket agrupa as vendas pelo **Período de Caixa Aberto**, e não apenas pelo relógio. Se um caixa aberto na sexta-feira à noite não for encerrado ao fim da madrugada, todas as vendas do sábado continuarão sendo computadas no mesmo relatório da sexta!"
+      },
+      {
+        "numero": 2,
+        "titulo": "Acesse a Gestão de Caixas",
+        "descricao": "No menu lateral, vá em **Financeiro > Caixas**. Veja se há algum caixa com status **Aberto há mais de 12 horas**."
+      },
+      {
+        "numero": 3,
+        "titulo": "Realize o Fechamento do Turno",
+        "descricao": "Clique no botão de opções do caixa aberto e selecione **Fechar Caixa**. Confira os totais em dinheiro, cartões e Pix, insira a sangria final e confirme o encerramento."
+      },
+      {
+        "numero": 4,
+        "titulo": "Consulte os Relatórios com Período Corrigido",
+        "descricao": "Ao abrir um novo caixa para o dia corrente, cada relatório registrará o faturamento rigorosamente dentro da sua respectiva data de atendimento."
+      }
+    ],
+    "dicaOuro": "Crie o hábito operacional de fechar todos os caixas no término de cada turno (ao final da noite ou na troca de equipes da tarde/noite). Isso garante relatórios diários impecáveis para a contabilidade.",
+    "alerta": "Nunca deixe um caixa aberto de um fim de semana para a semana seguinte para não distorcer o cálculo de comissões e taxas.",
+    "fechamento": "Relatórios auditados e datas organizadas! Para mais detalhes, confira [Relatório por Período](artigo.html?id=relatorio-periodo).",
+    "relacionados": [
+      {
+        "id": "gerenciar-caixa",
+        "titulo": "Como gerenciar o caixa: Abertura, Sangria, Suprimento e Fechamento"
+      },
+      {
+        "id": "relatorio-periodo",
+        "titulo": "Relatório por Período"
+      }
+    ]
   }
 }

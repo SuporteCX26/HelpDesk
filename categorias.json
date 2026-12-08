@@ -53,5 +53,38 @@
     "corTheme": "tertiary",
     "corIconeBg": "bg-tertiary/10 text-tertiary",
     "badgeBg": "bg-tertiary-fixed text-on-tertiary-fixed"
+  },
+  "terminais": {
+    "id": "terminais",
+    "modulo": "Módulo 06",
+    "nome": "Maquininhas, Totens e Ponto de Venda",
+    "tituloCurto": "Maquininhas & Totens",
+    "descricao": "Aprenda a operar as maquininhas SmartPOS PagBank, solucionar erros de transação na hora do pagamento, parear totens de autoatendimento e manter o aplicativo sempre atualizado.",
+    "icone": "point_of_sale",
+    "corTheme": "primary",
+    "corIconeBg": "bg-amber-50 text-amber-600 border border-amber-200/70",
+    "badgeBg": "bg-amber-100 text-amber-900"
+  },
+  "impressao": {
+    "id": "impressao",
+    "modulo": "Módulo 07",
+    "nome": "Impressão de Comandas e Guardian",
+    "tituloCurto": "Impressão & Guardian",
+    "descricao": "Configure suas impressoras térmicas de comanda, conecte o software Guardian na rede do estabelecimento e resolva falhas de impressão e corte de fichas.",
+    "icone": "print",
+    "corTheme": "secondary",
+    "corIconeBg": "bg-sky-50 text-sky-600 border border-sky-200/70",
+    "badgeBg": "bg-sky-100 text-sky-900"
+  },
+  "onboarding": {
+    "id": "onboarding",
+    "modulo": "Módulo 08",
+    "nome": "Ativação, PagBank e Fiscal",
+    "tituloCurto": "Onboarding & PagBank",
+    "descricao": "Roteiro de formalização inicial, ativação de novas maquininhas recebidas, identificador de marketplace PagBank, configuração de Split e habilitação fiscal NFC-e.",
+    "icone": "hub",
+    "corTheme": "tertiary",
+    "corIconeBg": "bg-emerald-50 text-emerald-600 border border-emerald-200/70",
+    "badgeBg": "bg-emerald-100 text-emerald-900"
   }
 }
