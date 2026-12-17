@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>
+    (function() {
+      const p = new URLSearchParams(window.location.search);
+      const id = p.get('id');
+      window.location.replace('index.html' + (id ? '#/artigo/' + encodeURIComponent(id) : '#/'));
+    })();
+  </script>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <meta name="theme-color" content="#fff5e9"/>
