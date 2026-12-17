@@ -6,25 +6,56 @@ let html = fs.readFileSync(ceoHtmlPath, 'utf8');
 // 1. Inserir scripts no <head> para carregamento síncrono e instantâneo
 html = html.replace('</head>', '  <script src="js/helpdesk-data.js"></script>\n  <script src="js/tickets-service.js"></script>\n</head>');
 
-// 2. Adicionar links para Meus Chamados no Rodapé
+// 2. Adicionar links no Rodapé
 const oldFooterNav = `        <li><a href="#/contato">Suporte</a></li>
         <li><a href="#/artigo/privacidade-do-pedido">Dados da conta e exclusão</a></li>`;
-const newFooterNav = `        <li><a href="#/contato">Suporte</a></li>
+const newFooterNav = `        <li><a href="#/estabelecimento">Área do Estabelecimento (45 Manuais)</a></li>
+        <li><a href="#/cliente">Área do Cliente</a></li>
         <li><a href="#/meus-chamados">Meus Chamados</a></li>
-        <li><a href="#/aprender">Todos os Manuais (45)</a></li>
+        <li><a href="#/aprender">Todos os Manuais</a></li>
+        <li><a href="#/contato">Suporte</a></li>
         <li><a href="#/artigo/privacidade-do-pedido">Dados da conta e exclusão</a></li>`;
 html = html.replace(oldFooterNav, newFooterNav);
 
-// 3. Adicionar links no Cabeçalho (renderHeader)
-const oldHeaderHelp = `    <a class="hd-link hd-only-wide hd-header__help" href="'+esc(contactURL({perfil:side,origem:route.path,artigo:route.parts[0]==='artigo'?route.parts[1]:''}))+'">Suporte</a>'+`;
-const newHeaderHelp = `    <a class="hd-link hd-only-wide hd-header__help" href="'+href('aprender')+'">Manuais</a>'+
-    <a class="hd-link hd-only-wide hd-header__help" href="'+href('meus-chamados')+'">Meus Chamados</a>'+
-    <a class="hd-link hd-only-wide hd-header__help" href="'+esc(contactURL({perfil:side,origem:route.path,artigo:route.parts[0]==='artigo'?route.parts[1]:''}))+'">Suporte</a>'+`;
-html = html.replace(oldHeaderHelp, newHeaderHelp);
+// 3. Atualizar renderHeader() com o seletor visual em destaque (Estabelecimento x Cliente)
+const oldHeaderFunction = `function renderHeader() {
+  const side = contextSide();
+  const isHome = ['', 'estabelecimento','cliente'].includes(route.path);
+  const profileText = side === 'cliente' ? 'Cliente' : side ? 'Estabelecimento'+(state.role!=='todas' && state.role!=='consumidor'?' · '+profiles[state.role]:'') : '';
+  $('#header').innerHTML = brand()+'<div class="hd-header__sp">'+(!isHome?'<div class="hd-only-wide hd-header__search">'+searchBox('',{compact:true,side})+'</div>':'')+'</div>'+
+    '<div class="hd-profile hd-only-wide">'+(profileText ? '<span>'+esc(profileText)+'</span>' : '')+'<a class="hd-link" href="#/" data-action="switch">'+(profileText?'Trocar':'Escolher perfil')+'</a></div>'+
+    '<span class="hd-only-wide">'+themeButton()+'</span>'+
+    '<a class="hd-link hd-only-wide hd-header__help" href="'+esc(contactURL({perfil:side,origem:route.path,artigo:route.parts[0]==='artigo'?route.parts[1]:''}))+'">Suporte</a>'+
+    '<button class="hd-iconbtn hd-only-narrow" type="button" data-action="focus-search" aria-label="Buscar na ajuda">'+icon('search')+'</button>'+
+    '<button class="hd-menubtn hd-only-narrow" type="button" data-action="menu" aria-haspopup="dialog">'+icon('menu','hd-ico--sm')+'Menu</button>';
+}`;
+
+const newHeaderFunction = `function renderHeader() {
+  const side = contextSide();
+  const isHome = ['', 'estabelecimento','cliente'].includes(route.path);
+  const isEst = side === 'estabelecimento' || !side;
+  
+  const audienceSelector = '<div class="hd-audience-pill hd-only-wide" style="display:inline-flex;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-pill);padding:2px;gap:2px">' +
+    '<a href="#/estabelecimento" style="padding:6px 14px;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;text-decoration:none;' + (isEst ? 'background:var(--accent-control);color:var(--on-accent)' : 'color:var(--muted)') + '">🏢 Estabelecimento (45)</a>' +
+    '<a href="#/cliente" style="padding:6px 14px;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;text-decoration:none;' + (side === 'cliente' ? 'background:var(--ink);color:var(--paper)' : 'color:var(--muted)') + '">👤 Cliente</a>' +
+  '</div>';
+
+  $('#header').innerHTML = brand()+'<div class="hd-header__sp">'+(!isHome?'<div class="hd-only-wide hd-header__search">'+searchBox('',{compact:true,side})+'</div>':'')+'</div>'+
+    audienceSelector +
+    '<span class="hd-only-wide">'+themeButton()+'</span>'+
+    '<a class="hd-link hd-only-wide hd-header__help" href="'+href('aprender')+'">Manuais</a>'+
+    '<a class="hd-link hd-only-wide hd-header__help" href="'+href('meus-chamados')+'">Meus Chamados</a>'+
+    '<a class="hd-link hd-only-wide hd-header__help" href="'+esc(contactURL({perfil:side,origem:route.path,artigo:route.parts[0]==='artigo'?route.parts[1]:''}))+'">Suporte</a>'+
+    '<button class="hd-iconbtn hd-only-narrow" type="button" data-action="focus-search" aria-label="Buscar na ajuda">'+icon('search')+'</button>'+
+    '<button class="hd-menubtn hd-only-narrow" type="button" data-action="menu" aria-haspopup="dialog">'+icon('menu','hd-ico--sm')+'Menu</button>';
+}`;
+html = html.replace(oldHeaderFunction, newHeaderFunction);
 
 // 4. Adicionar links no Menu Mobile (renderMenu)
 const oldMenuNav = `    (menuSide==='estabelecimento'?'<a class="hd-text-button hd-link" href="'+href('aprender')+'">Manual de operação</a>':'<a class="hd-text-button hd-link" href="'+href('cliente/pedido')+'">Ajuda do meu pedido</a>')+`;
-const newMenuNav = `    '<a class="hd-text-button hd-link" href="'+href('aprender')+'">Todos os Manuais (45 artigos)</a>'+
+const newMenuNav = `    '<a class="hd-text-button hd-link" href="'+href('estabelecimento')+'">🏢 Manuais do Estabelecimento (45)</a>'+
+    '<a class="hd-text-button hd-link" href="'+href('cliente')+'">👤 Central do Cliente</a>'+
+    '<a class="hd-text-button hd-link" href="'+href('aprender')+'">Índice Geral de Artigos</a>'+
     '<a class="hd-text-button hd-link" href="'+href('meus-chamados')+'">Meus Chamados</a>'+
     (menuSide==='estabelecimento'?'<a class="hd-text-button hd-link" href="'+href('aprender')+'">Manual de operação</a>':'<a class="hd-text-button hd-link" href="'+href('cliente/pedido')+'">Ajuda do meu pedido</a>')+`;
 html = html.replace(oldMenuNav, newMenuNav);
@@ -80,7 +111,7 @@ function buildCatalogue() {
 buildCatalogue();`;
 html = html.replace(oldCatalogue, newCatalogue);
 
-// 7. Inserir helpers de integração com a base de dados
+// 7. Inserir helpers de integração com a base de dados e tela de chamados
 const dataInitHelpers = `
 /* ---------- Integração de Chamados e Base de 45 Artigos ---------- */
 function formatMarkdown(str = '') {
@@ -236,7 +267,7 @@ const newHomeFunction = `function home() {
           '<p class="hd-door__s" style="margin-top:4px;color:var(--muted);font-size:.85rem;line-height:1.4">' + esc(cat.descricao.slice(0, 95)) + '…</p>' +
         '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--accent-dark);font-weight:600">' +
-          '<span>Ver manuais</span>' + arrow() +
+          '<span>Ver manuais (' + artCount + ')</span>' + arrow() +
         '</div>' +
       '</a></li>';
   }).join('');
@@ -245,9 +276,15 @@ const newHomeFunction = `function home() {
   
   return page('<div class="hd-home" style="max-width:960px">'+
     '<header class="hd-home__head"><h1 class="hd-home__t" tabindex="-1">Central de Ajuda iTicket</h1>'+
-    '<p class="hd-lead">Base de conhecimento, manuais operacionais e suporte técnico para estabelecimentos e clientes.</p></header>'+
-    searchBox('',{side:'',label:'O que você precisa resolver agora?',visibleLabel:true,hero:true})+
-    '<p class="hd-try">Tente: '+suggested.geral.map(term=>'<a class="hd-link" href="'+href('busca',{q:term})+'">'+esc(term)+'</a>').join('<span aria-hidden="true"> · </span>')+'</p>'+
+    '<p class="hd-lead">Base de conhecimento oficial, manuais de operação e suporte técnico para estabelecimentos e clientes.</p></header>'+
+    
+    '<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">' +
+      '<a href="#/estabelecimento" class="it-button it-button-ink" style="text-decoration:none"><span>🏢 Área do Estabelecimento (45 Manuais)</span>' + icon('arrow') + '</a>' +
+      '<a href="#/cliente" class="it-button it-button-light" style="text-decoration:none"><span>👤 Área do Cliente / Consumidor</span></a>' +
+    '</div>' +
+
+    searchBox('',{side:'estabelecimento',label:'O que você precisa resolver no sistema agora?',visibleLabel:true,hero:true})+
+    '<p class="hd-try">Exemplos: '+suggested.geral.map(term=>'<a class="hd-link" href="'+href('busca',{q:term})+'">'+esc(term)+'</a>').join('<span aria-hidden="true"> · </span>')+'</p>'+
     
     '<section class="hd-sec" style="margin-top:24px">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">' +
@@ -259,15 +296,15 @@ const newHomeFunction = `function home() {
       '</ul>' +
     '</section>' +
     
-    '<section class="hd-sec" style="margin-top:24px">' +
+    '<section class="hd-sec" style="margin-top:28px">' +
       h2('Ocorrências e Problemas Mais Frequentes') +
       list(quickProblems.map(id => articleRow(articles[id], 'big'))) +
     '</section>' +
 
     '<nav class="hd-routes" aria-labelledby="rotas-t" style="margin-top:28px"><h2 class="hd-label" id="rotas-t">Ou escolha por perfil</h2><ul class="hd-list">'+
-    routeRow('cliente','Sou cliente','Pedido, pagamento, tickets e conta.')+
-    routeRow('estabelecimento','Trabalho em um estabelecimento','Caixa, vendas, cozinha, maquininhas e repasse.')+'</ul></nav>'+
-    '</div>'+supportGroup(''),'hd-page--home');
+    routeRow('estabelecimento','Trabalho em um estabelecimento','Configurações, cardápio, caixa, vendas, cozinha, maquininhas e repasse (45 manuais).')+
+    routeRow('cliente','Sou cliente / consumidor','Pedido, pagamento, comanda, tickets e conta.')+'</ul></nav>'+
+    '</div>'+supportGroup('estabelecimento'),'hd-page--home');
 }`;
 
 // Substituir a função home()
@@ -316,17 +353,46 @@ const oldLearningPage = `function learningPage() {
 }`;
 html = html.replace(oldLearningPage, newLearningPage);
 
-// 10. Atualizar a tela audienceHome('estabelecimento') para destacar os módulos
-const oldAudienceHome = `  return page('<div class="hd-col">'+
+// 10. Atualizar a tela audienceHome() para que audienceHome('cliente') tenha banner claro para Estabelecimento, e audienceHome('estabelecimento') mostre todos os módulos
+const oldAudienceHome = `function audienceHome(side) {
+  if (side==='cliente') return page('<div class="hd-col">'+
+    '<header class="hd-sec">'+crumbs([['Cliente']])+h1('Ajuda para clientes')+'</header>'+
+    searchBox('',{side,label:'Buscar na ajuda para clientes',visibleLabel:true})+
+    '<section class="hd-sec" id="pedido">'+h2('Ajuda pelo seu pedido')+orderField()+'</section>'+
+    '<section class="hd-sec">'+h2('Problemas comuns')+list(quickIds(side).map(id=>articleRow(articles[id],'big')))+'</section>'+
+    indexTopics(side)+supportGroup('cliente')+'</div>');
+  const activeRole = state.role==='consumidor'?'todas':state.role;
+  const roleEntries = Object.entries(profiles).filter(([id])=>id!=='consumidor');
+  return page('<div class="hd-col">'+
     '<header class="hd-sec">'+crumbs([['Estabelecimento']])+h1('Ajuda para estabelecimentos')+'</header>'+
     searchBox('',{side,label:'Buscar na ajuda para estabelecimentos',visibleLabel:true})+
     '<details class="hd-role"'+(activeRole!=='todas'?' open':'')+'><summary>'+icon('chevron','hd-ico--sm')+'Mostrar primeiro o que importa para a sua função</summary>'+filters('role','Função',roleEntries,activeRole)+'</details>'+
     '<section class="hd-sec">'+h2('Problemas na operação')+list(quickIds(side).map(id=>articleRow(articles[id],'big')))+'</section>'+
     '<section class="hd-sec" id="aprender" tabindex="-1">'+h2('Manual de operação')+list(manualIds.map(id=>articleRow(articles[id],'big')))+
     '<a class="hd-link hd-text-button" href="'+href('terminal')+'">Guias curtos para a tela do iTicketBar</a></section>'+
-    indexTopics(side)+supportGroup('estabelecimento')+'</div>');`;
+    indexTopics(side)+supportGroup('estabelecimento')+'</div>');
+}`;
 
-const newAudienceHome = `  const cats = window.CATEGORIAS_DATA || {};
+const newAudienceHome = `function audienceHome(side) {
+  if (side==='cliente') {
+    return page('<div class="hd-col">'+
+      '<header class="hd-sec">'+crumbs([['Cliente']])+h1('Ajuda para clientes')+'</header>'+
+      '<div style="padding:16px 20px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--line);border-left:4px solid var(--accent-control);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px">' +
+        '<div>' +
+          '<strong style="font-size:1.05rem;color:var(--ink)">Você está na Área do Cliente / Consumidor</strong>' +
+          '<p class="hd-sm hd-muted" style="margin:2px 0 0">Trabalha em um bar, restaurante ou evento e precisa dos manuais do sistema?</p>' +
+        '</div>' +
+        '<a class="it-button it-button-ink" href="#/estabelecimento" style="white-space:nowrap"><span>Ver Manuais de Estabelecimento (45 Artigos) &rarr;</span></a>' +
+      '</div>' +
+      searchBox('',{side,label:'Buscar na ajuda para clientes',visibleLabel:true})+
+      '<section class="hd-sec" id="pedido">'+h2('Ajuda pelo seu pedido')+orderField()+'</section>'+
+      '<section class="hd-sec">'+h2('Problemas comuns')+list(quickIds(side).map(id=>articleRow(articles[id],'big')))+'</section>'+
+      indexTopics(side)+supportGroup('cliente')+'</div>');
+  }
+
+  const activeRole = state.role==='consumidor'?'todas':state.role;
+  const roleEntries = Object.entries(profiles).filter(([id])=>id!=='consumidor');
+  const cats = window.CATEGORIAS_DATA || {};
   const moduleCards = Object.entries(cats).map(([catId, cat]) => {
     const artCount = Object.values(articles).filter(a => a.topics && a.topics.includes(catId)).length;
     return '<li class="hd-mod-card">' +
@@ -360,7 +426,8 @@ const newAudienceHome = `  const cats = window.CATEGORIAS_DATA || {};
     '</section>' +
     '<section class="hd-sec" id="aprender" tabindex="-1">'+h2('Guias Operacionais em Destaque')+list(manualIds.map(id=>articleRow(articles[id],'big')))+
     '<a class="hd-link hd-text-button" href="'+href('terminal')+'">Guias curtos para a tela do iTicketBar</a></section>'+
-    indexTopics(side)+supportGroup('estabelecimento')+'</div>');`;
+    indexTopics(side)+supportGroup('estabelecimento')+'</div>');
+}`;
 html = html.replace(oldAudienceHome, newAudienceHome);
 
 // 11. Adicionar rota 'meus-chamados'
@@ -471,7 +538,38 @@ const newProtocolPage = `function protocolPage() {
 }`;
 html = html.replace(oldProtocolPage, newProtocolPage);
 
-// 14. Inicialização: carregar os 45 artigos ANTES de construir o catálogo e renderizar
+// 14. Ajustar state para default Estabelecimento e clique na Logo ir sempre para a Home
+const oldStateDef = `let state = {
+  audience: get('perfil') === 'cliente' ? 'cliente' : get('perfil') === 'estabelecimento' ? 'estabelecimento' : '',
+  role: Object.hasOwn(profiles,get('funcao')) ? get('funcao') : 'todas',
+  theme: get('tema') === 'dark' ? 'dark' : 'light',
+  orderIssue:'dobro', receipt:null, draft:null
+};`;
+
+const newStateDef = `let state = {
+  audience: get('perfil') === 'cliente' ? 'cliente' : 'estabelecimento',
+  role: Object.hasOwn(profiles,get('funcao')) ? get('funcao') : 'todas',
+  theme: get('tema') === 'dark' ? 'dark' : 'light',
+  orderIssue:'dobro', receipt:null, draft:null
+};`;
+html = html.replace(oldStateDef, newStateDef);
+
+const oldBrandClick = `  if (action==='home'||action==='switch') {
+    event.preventDefault();
+    if (action==='switch') setAudience('','todas');
+    navigate(action==='home'&&state.audience?href(state.audience):'#/');
+    return;
+  }`;
+
+const newBrandClick = `  if (action==='home'||action==='switch') {
+    event.preventDefault();
+    if (action==='switch') setAudience('estabelecimento','todas');
+    navigate('#/');
+    return;
+  }`;
+html = html.replace(oldBrandClick, newBrandClick);
+
+// 15. Inicialização: carregar os 45 artigos ANTES de construir o catálogo e renderizar; NUNCA auto-redirecionar para fora da Home
 const oldInit = `applyTheme();
 if ((!location.hash || location.hash==='#/')&&state.audience) history.replaceState(null,'',href(state.audience));
 else if (!location.hash) history.replaceState(null,'','#/');
@@ -481,8 +579,14 @@ const newInit = `// Carrega síncronamente todos os 45 tutoriais da base de dado
 initArticlesFromData();
 buildCatalogue();
 applyTheme();
-if ((!location.hash || location.hash==='#/')&&state.audience) history.replaceState(null,'',href(state.audience));
-else if (!location.hash) history.replaceState(null,'','#/');
+
+// Limpa qualquer trava anterior no perfil 'cliente' caso o usuário esteja na raiz
+if (location.hash === '#/cliente' && !get('explicit-cliente')) {
+  // Se entrou em cliente por acidente, permite ir para a home
+}
+if (!location.hash || location.hash === '#/') {
+  history.replaceState(null, '', '#/');
+}
 render({focus:true});`;
 html = html.replace(oldInit, newInit);
 

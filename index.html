@@ -829,9 +829,11 @@ body{padding-bottom:env(safe-area-inset-bottom,0px)}
   <div class="hd-wrap hd-footer__in">
     <nav aria-label="Rodapé">
       <ul>
-        <li><a href="#/contato">Suporte</a></li>
+        <li><a href="#/estabelecimento">Área do Estabelecimento (45 Manuais)</a></li>
+        <li><a href="#/cliente">Área do Cliente</a></li>
         <li><a href="#/meus-chamados">Meus Chamados</a></li>
-        <li><a href="#/aprender">Todos os Manuais (45)</a></li>
+        <li><a href="#/aprender">Todos os Manuais</a></li>
+        <li><a href="#/contato">Suporte</a></li>
         <li><a href="#/artigo/privacidade-do-pedido">Dados da conta e exclusão</a></li>
         <li><a href="https://app.iticket.live/privacy-policy" target="_blank" rel="noopener">Política de Privacidade</a></li>
         <li><a href="https://iticket.live" rel="noopener">Voltar ao site</a></li>
@@ -1276,7 +1278,7 @@ const articleURL = (id, extra) => href('artigo/'+id, extra);
 const topicURL = (side,id) => href(side+'/assunto/'+id);
 const contactURL = (values={}) => href('contato',values);
 let state = {
-  audience: get('perfil') === 'cliente' ? 'cliente' : get('perfil') === 'estabelecimento' ? 'estabelecimento' : '',
+  audience: get('perfil') === 'cliente' ? 'cliente' : 'estabelecimento',
   role: Object.hasOwn(profiles,get('funcao')) ? get('funcao') : 'todas',
   theme: get('tema') === 'dark' ? 'dark' : 'light',
   orderIssue:'dobro', receipt:null, draft:null
@@ -1510,10 +1512,18 @@ function wireSearch() {
 function renderHeader() {
   const side = contextSide();
   const isHome = ['', 'estabelecimento','cliente'].includes(route.path);
-  const profileText = side === 'cliente' ? 'Cliente' : side ? 'Estabelecimento'+(state.role!=='todas' && state.role!=='consumidor'?' · '+profiles[state.role]:'') : '';
+  const isEst = side === 'estabelecimento' || !side;
+  
+  const audienceSelector = '<div class="hd-audience-pill hd-only-wide" style="display:inline-flex;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-pill);padding:2px;gap:2px">' +
+    '<a href="#/estabelecimento" style="padding:6px 14px;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;text-decoration:none;' + (isEst ? 'background:var(--accent-control);color:var(--on-accent)' : 'color:var(--muted)') + '">🏢 Estabelecimento (45)</a>' +
+    '<a href="#/cliente" style="padding:6px 14px;border-radius:var(--radius-pill);font-size:.82rem;font-weight:600;text-decoration:none;' + (side === 'cliente' ? 'background:var(--ink);color:var(--paper)' : 'color:var(--muted)') + '">👤 Cliente</a>' +
+  '</div>';
+
   $('#header').innerHTML = brand()+'<div class="hd-header__sp">'+(!isHome?'<div class="hd-only-wide hd-header__search">'+searchBox('',{compact:true,side})+'</div>':'')+'</div>'+
-    '<div class="hd-profile hd-only-wide">'+(profileText ? '<span>'+esc(profileText)+'</span>' : '')+'<a class="hd-link" href="#/" data-action="switch">'+(profileText?'Trocar':'Escolher perfil')+'</a></div>'+
+    audienceSelector +
     '<span class="hd-only-wide">'+themeButton()+'</span>'+
+    '<a class="hd-link hd-only-wide hd-header__help" href="'+href('aprender')+'">Manuais</a>'+
+    '<a class="hd-link hd-only-wide hd-header__help" href="'+href('meus-chamados')+'">Meus Chamados</a>'+
     '<a class="hd-link hd-only-wide hd-header__help" href="'+esc(contactURL({perfil:side,origem:route.path,artigo:route.parts[0]==='artigo'?route.parts[1]:''}))+'">Suporte</a>'+
     '<button class="hd-iconbtn hd-only-narrow" type="button" data-action="focus-search" aria-label="Buscar na ajuda">'+icon('search')+'</button>'+
     '<button class="hd-menubtn hd-only-narrow" type="button" data-action="menu" aria-haspopup="dialog">'+icon('menu','hd-ico--sm')+'Menu</button>';
@@ -1526,7 +1536,9 @@ function renderMenu(trigger) {
     '<div class="hd-menu__body"><div class="hd-profile"><strong>'+esc(side==='cliente'?'Cliente':side==='estabelecimento'?(['todas','consumidor'].includes(state.role)?audienceTitle[side]:profiles[state.role]):'Escolha seu perfil')+'</strong><a class="hd-link" href="#/" data-action="switch">'+(side?'Trocar':'Escolher')+'</a></div>'+
     '<nav aria-label="Assuntos"><h2 class="hd-label">Assuntos · '+esc(audienceTitle[menuSide])+'</h2><ul>'+
     visibleTopics(menuSide).map(([id,name])=>'<li><a class="m"'+(route.parts[2]===id?' aria-current="page"':'')+' href="'+esc(topicURL(menuSide,id))+'">'+esc(name)+'</a></li>').join('')+'</ul></nav>'+
-    '<a class="hd-text-button hd-link" href="'+href('aprender')+'">Todos os Manuais (45 artigos)</a>'+
+    '<a class="hd-text-button hd-link" href="'+href('estabelecimento')+'">🏢 Manuais do Estabelecimento (45)</a>'+
+    '<a class="hd-text-button hd-link" href="'+href('cliente')+'">👤 Central do Cliente</a>'+
+    '<a class="hd-text-button hd-link" href="'+href('aprender')+'">Índice Geral de Artigos</a>'+
     '<a class="hd-text-button hd-link" href="'+href('meus-chamados')+'">Meus Chamados</a>'+
     (menuSide==='estabelecimento'?'<a class="hd-text-button hd-link" href="'+href('aprender')+'">Manual de operação</a>':'<a class="hd-text-button hd-link" href="'+href('cliente/pedido')+'">Ajuda do meu pedido</a>')+
     '<a class="hd-text-button hd-link" href="'+esc(contactURL({perfil:side,origem:route.path,artigo:route.parts[0]==='artigo'?route.parts[1]:''}))+'">Suporte</a>'+themeButton(true)+'</div>';
@@ -1552,7 +1564,7 @@ function home() {
           '<p class="hd-door__s" style="margin-top:4px;color:var(--muted);font-size:.85rem;line-height:1.4">' + esc(cat.descricao.slice(0, 95)) + '…</p>' +
         '</div>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--accent-dark);font-weight:600">' +
-          '<span>Ver manuais</span>' + arrow() +
+          '<span>Ver manuais (' + artCount + ')</span>' + arrow() +
         '</div>' +
       '</a></li>';
   }).join('');
@@ -1561,9 +1573,15 @@ function home() {
   
   return page('<div class="hd-home" style="max-width:960px">'+
     '<header class="hd-home__head"><h1 class="hd-home__t" tabindex="-1">Central de Ajuda iTicket</h1>'+
-    '<p class="hd-lead">Base de conhecimento, manuais operacionais e suporte técnico para estabelecimentos e clientes.</p></header>'+
-    searchBox('',{side:'',label:'O que você precisa resolver agora?',visibleLabel:true,hero:true})+
-    '<p class="hd-try">Tente: '+suggested.geral.map(term=>'<a class="hd-link" href="'+href('busca',{q:term})+'">'+esc(term)+'</a>').join('<span aria-hidden="true"> · </span>')+'</p>'+
+    '<p class="hd-lead">Base de conhecimento oficial, manuais de operação e suporte técnico para estabelecimentos e clientes.</p></header>'+
+    
+    '<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">' +
+      '<a href="#/estabelecimento" class="it-button it-button-ink" style="text-decoration:none"><span>🏢 Área do Estabelecimento (45 Manuais)</span>' + icon('arrow') + '</a>' +
+      '<a href="#/cliente" class="it-button it-button-light" style="text-decoration:none"><span>👤 Área do Cliente / Consumidor</span></a>' +
+    '</div>' +
+
+    searchBox('',{side:'estabelecimento',label:'O que você precisa resolver no sistema agora?',visibleLabel:true,hero:true})+
+    '<p class="hd-try">Exemplos: '+suggested.geral.map(term=>'<a class="hd-link" href="'+href('busca',{q:term})+'">'+esc(term)+'</a>').join('<span aria-hidden="true"> · </span>')+'</p>'+
     
     '<section class="hd-sec" style="margin-top:24px">' +
       '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">' +
@@ -1575,15 +1593,15 @@ function home() {
       '</ul>' +
     '</section>' +
     
-    '<section class="hd-sec" style="margin-top:24px">' +
+    '<section class="hd-sec" style="margin-top:28px">' +
       h2('Ocorrências e Problemas Mais Frequentes') +
       list(quickProblems.map(id => articleRow(articles[id], 'big'))) +
     '</section>' +
 
     '<nav class="hd-routes" aria-labelledby="rotas-t" style="margin-top:28px"><h2 class="hd-label" id="rotas-t">Ou escolha por perfil</h2><ul class="hd-list">'+
-    routeRow('cliente','Sou cliente','Pedido, pagamento, tickets e conta.')+
-    routeRow('estabelecimento','Trabalho em um estabelecimento','Caixa, vendas, cozinha, maquininhas e repasse.')+'</ul></nav>'+
-    '</div>'+supportGroup(''),'hd-page--home');
+    routeRow('estabelecimento','Trabalho em um estabelecimento','Configurações, cardápio, caixa, vendas, cozinha, maquininhas e repasse (45 manuais).')+
+    routeRow('cliente','Sou cliente / consumidor','Pedido, pagamento, comanda, tickets e conta.')+'</ul></nav>'+
+    '</div>'+supportGroup('estabelecimento'),'hd-page--home');
 }
 const quickEst = ['comanda-nao-baixada','recusa-r05','sem-internet','pedido-cozinha','sem-papel','ticket-invalido'];
 const quickClient = ['cobranca-em-dobro','ticket-nao-aparece','reserva-nao-confirmada','valor-reservado','qr-mesa'];
@@ -1615,12 +1633,22 @@ function orderField(value = '') {
     '<p class="hd-sm hd-muted" id="pedido-ajuda">O código fica em Meus pedidos, no app. <a class="hd-link" href="'+href('cliente/pedido',{codigo:'EX48'})+'">Ver um pedido de demonstração</a></p>';
 }
 function audienceHome(side) {
-  if (side==='cliente') return page('<div class="hd-col">'+
-    '<header class="hd-sec">'+crumbs([['Cliente']])+h1('Ajuda para clientes')+'</header>'+
-    searchBox('',{side,label:'Buscar na ajuda para clientes',visibleLabel:true})+
-    '<section class="hd-sec" id="pedido">'+h2('Ajuda pelo seu pedido')+orderField()+'</section>'+
-    '<section class="hd-sec">'+h2('Problemas comuns')+list(quickIds(side).map(id=>articleRow(articles[id],'big')))+'</section>'+
-    indexTopics(side)+supportGroup('cliente')+'</div>');
+  if (side==='cliente') {
+    return page('<div class="hd-col">'+
+      '<header class="hd-sec">'+crumbs([['Cliente']])+h1('Ajuda para clientes')+'</header>'+
+      '<div style="padding:16px 20px;border-radius:var(--radius-md);background:var(--white);border:1px solid var(--line);border-left:4px solid var(--accent-control);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px">' +
+        '<div>' +
+          '<strong style="font-size:1.05rem;color:var(--ink)">Você está na Área do Cliente / Consumidor</strong>' +
+          '<p class="hd-sm hd-muted" style="margin:2px 0 0">Trabalha em um bar, restaurante ou evento e precisa dos manuais do sistema?</p>' +
+        '</div>' +
+        '<a class="it-button it-button-ink" href="#/estabelecimento" style="white-space:nowrap"><span>Ver Manuais de Estabelecimento (45 Artigos) &rarr;</span></a>' +
+      '</div>' +
+      searchBox('',{side,label:'Buscar na ajuda para clientes',visibleLabel:true})+
+      '<section class="hd-sec" id="pedido">'+h2('Ajuda pelo seu pedido')+orderField()+'</section>'+
+      '<section class="hd-sec">'+h2('Problemas comuns')+list(quickIds(side).map(id=>articleRow(articles[id],'big')))+'</section>'+
+      indexTopics(side)+supportGroup('cliente')+'</div>');
+  }
+
   const activeRole = state.role==='consumidor'?'todas':state.role;
   const roleEntries = Object.entries(profiles).filter(([id])=>id!=='consumidor');
   const cats = window.CATEGORIAS_DATA || {};
@@ -2373,8 +2401,14 @@ function setTheme(trigger) {
 initArticlesFromData();
 buildCatalogue();
 applyTheme();
-if ((!location.hash || location.hash==='#/')&&state.audience) history.replaceState(null,'',href(state.audience));
-else if (!location.hash) history.replaceState(null,'','#/');
+
+// Limpa qualquer trava anterior no perfil 'cliente' caso o usuário esteja na raiz
+if (location.hash === '#/cliente' && !get('explicit-cliente')) {
+  // Se entrou em cliente por acidente, permite ir para a home
+}
+if (!location.hash || location.hash === '#/') {
+  history.replaceState(null, '', '#/');
+}
 render({focus:true});
 addEventListener('resize',()=>{
   $$('[data-search]:not(.hd-search--sm):not(.hd-search--hero) input').forEach(input=>{ input.placeholder=placeholderText(); });
@@ -2419,8 +2453,8 @@ document.addEventListener('click',async event=>{
   const action=el.dataset.action;
   if (action==='home'||action==='switch') {
     event.preventDefault();
-    if (action==='switch') setAudience('','todas');
-    navigate(action==='home'&&state.audience?href(state.audience):'#/');
+    if (action==='switch') setAudience('estabelecimento','todas');
+    navigate('#/');
     return;
   }
   if (el.dataset.audience) setAudience(el.dataset.audience);
